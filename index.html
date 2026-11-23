@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1919 만세의 봄</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;800&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion, hushed: a student's 1919 diary and photo album, respectful not loud
+   IDEA   the player's own album — archival photos mounted with corner tabs, diary ink beside them
+   PICTURE the mounted photo (or drawn scene: station, village, torch-lit hills, route map) filling the left of the stage
+   COLOUR white paper / ink black; taegukgi red and blue as the only accents; night = ink ground
+   TYPE   Nanum Myeongjo (old print) + Gowun Dodum
+   LAYOUT timeline strip on top; stage = picture | diary; phone: title, picture, diary, choices */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#17171a,#ecebe7);--mute:light-dark(#5d5d63,#a4a4aa);--line:light-dark(#d9d9dc,#33353a);--panel:light-dark(#f3f3f4,#1b1c20);--red:light-dark(#c8102e,#ff5a6e);--blue:light-dark(#1f4fa8,#7da2ff);--mount:light-dark(#22242a,#08090b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+@media(max-width:600px){.top{padding-block:10px}.top h1{font-size:19px}.meters{gap:8px 10px}.m{font-size:13px;gap:4px}.pips i{width:6px;height:6px}.albumBtn{padding:6px 10px;min-height:36px;font-size:13px}.pic{height:clamp(220px,40vh,360px);padding:12px}}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.top{background:#16181d;color:#f1f0ec;padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.top h1{font:800 22px/1.1 "Nanum Myeongjo",serif;margin:0;letter-spacing:-.02em}
+.top h1 span{color:#ff8a98}
+.meters{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.m{display:flex;align-items:center;gap:6px;font-size:14px}
+.pips{display:flex;gap:2px}.pips i{width:9px;height:9px;border-radius:50%;background:#3a3d45}.pips i.on{background:#f1f0ec}
+.m.c .pips i.on{background:#ff8a98}.m.s .pips i.on{background:#9db8ff}
+.albumBtn{background:transparent;border:1px solid #5a5e68;border-radius:8px;padding:8px 12px;min-height:40px;color:#f1f0ec;font-size:14px}
+.tl{display:flex;overflow-x:auto;border-bottom:1px solid var(--line);padding:0 max(4vw,16px);gap:0;scrollbar-width:thin}
+.tl div{flex:none;padding:10px 12px 8px;font-size:13px;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
+.tl div b{display:block;font:800 15px/1.2 "Nanum Myeongjo",serif;color:var(--mute)}
+.tl div.past b{color:var(--ink)}
+.tl div.now{border-color:var(--red);color:var(--ink)}.tl div.now b{color:var(--red)}
+main{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,16px) 40px}
+.stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.pic{position:relative;background:var(--mount);border-radius:4px;padding:18px;height:clamp(260px,52vh,520px);display:flex;align-items:center;justify-content:center}
+.pic img{max-width:100%;max-height:100%;object-fit:contain;display:block;box-shadow:0 2px 0 rgba(0,0,0,.4)}
+.pic svg{width:100%;height:100%;display:block;border-radius:2px}
+.pic .tab{position:absolute;width:26px;height:26px;background:#3a3d45}
+.tab.a{left:10px;top:10px;clip-path:polygon(0 0,100% 0,0 100%)}.tab.b{right:10px;top:10px;clip-path:polygon(0 0,100% 0,100% 100%)}
+.tab.c{left:10px;bottom:10px;clip-path:polygon(0 0,0 100%,100% 100%)}.tab.d{right:10px;bottom:10px;clip-path:polygon(100% 0,0 100%,100% 100%)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.place{font:800 clamp(26px,3.4vw,40px)/1.08 "Nanum Myeongjo",serif;letter-spacing:-.02em;margin:0 0 4px;text-wrap:balance}
+.when{color:var(--red);font-size:15px;margin:0 0 14px}
+.diary{border-top:2px solid var(--ink);padding-top:14px}
+.log{max-height:min(46vh,440px);overflow-y:auto;padding-right:4px}
+.ln{margin:0 0 12px;font:17px/1.75 "Nanum Myeongjo",serif}
+.ln.old{color:var(--mute)}
+.ln .who{display:inline-block;font:15px/1.4 "Gowun Dodum",sans-serif;background:var(--panel);border-radius:6px;padding:1px 8px;margin-right:6px}
+.ln .who.k{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}
+.ln .who.me{background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue)}
+.ctl{margin-top:14px;display:grid;gap:10px}
+.btn{min-height:46px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 16px;text-align:left;font-size:16px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.choice{display:flex;gap:10px;align-items:baseline}
+.choice small{margin-left:auto;color:var(--mute);font-size:13px;white-space:nowrap}
+.src{font-size:13px;color:var(--mute);margin-top:14px;border-top:1px dashed var(--line);padding-top:8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#16181d;color:#f1f0ec;padding:10px 16px;border-radius:8px;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:calc(100% - 32px);z-index:9}
+.toast.on{opacity:1}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.house{aspect-ratio:1.2;border:1.5px solid var(--line);border-radius:8px;background:var(--panel);font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px}
+.house svg{width:46px;height:30px}
+.house.lit{background:color-mix(in srgb,#ffc94a 40%,var(--panel));border-color:#d99a00}
+.house.done{border-color:var(--blue);color:var(--blue)}
+.note{font-size:15px;color:var(--mute);margin:0}
+.ok{color:var(--blue)}.bad{color:var(--red)}
+.clause{background:var(--panel);border-radius:8px;padding:10px 12px;font:16px/1.7 "Nanum Myeongjo",serif}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opt{min-height:40px;border:1.5px solid var(--line);background:var(--bg);border-radius:20px;padding:6px 12px;font-size:15px}
+.opt.sel{border-color:var(--blue);color:var(--blue)}.opt.wrong{border-color:var(--red);color:var(--red)}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px}
+.chk input{width:20px;height:20px}
+.title{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center}
+@media(max-width:860px){.title{grid-template-columns:minmax(0,1fr)}}
+.title h2{font:800 clamp(34px,5vw,52px)/1.06 "Nanum Myeongjo",serif;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+.lead{font-size:17px;max-width:36em;margin:0 0 16px}
+.roles{display:grid;gap:10px;margin:14px 0}
+.role{border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg);text-align:left;min-height:44px}
+.role b{font:800 17px/1.3 "Nanum Myeongjo",serif;display:block}
+.role.sel{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+label.f{display:block;font-size:15px;margin-bottom:4px}
+input[type=text]{font:16px "Gowun Dodum",sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:min(100%,16em)}
+.small{font-size:13px;color:var(--mute)}
+.album{position:fixed;inset:0;background:rgba(10,10,12,.72);display:none;z-index:8;padding:16px;overflow:auto}
+.album.on{display:block}
+.albox{background:var(--bg);max-width:1100px;margin:20px auto;border-radius:10px;padding:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:var(--panel);border-radius:8px;padding:10px}
+.card .ph{background:var(--mount);height:150px;display:flex;align-items:center;justify-content:center;border-radius:4px;padding:6px}
+.card img{max-width:100%;max-height:100%}
+.card .lock{color:#7a7d86;font-size:14px}
+.card p{margin:8px 0 0;font-size:14px}
+.card select{width:100%;margin-top:8px;font:15px "Gowun Dodum",sans-serif;padding:8px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.card.right{outline:2px solid var(--blue)}.card.miss{outline:2px solid var(--red)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin:14px 0}
+.res div{background:var(--panel);border-radius:8px;padding:10px 12px}
+.res b{display:block;font:800 30px/1.1 "Nanum Myeongjo",serif}
+.letter{border-left:3px solid var(--red);padding:4px 0 4px 14px;font:17px/1.8 "Nanum Myeongjo",serif;margin:12px 0}
+@keyframes fl{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.18)}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl .7s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.flame{animation:none}.toast{transition:none}}
+.mo{border:2px solid var(--ink);border-radius:10px;padding:14px 16px;display:grid;gap:10px}
+.mo h3{font:800 20px/1.3 "Nanum Myeongjo",serif;margin:0}
+.mo .tag{font-size:13px;color:var(--red);margin:0}
+.risk{display:flex;flex-wrap:wrap;gap:6px}
+.risk span{font-size:13px;border:1px solid var(--red);color:var(--red);border-radius:12px;padding:2px 10px}
+.lv{letter-spacing:2px;color:var(--red);font-size:13px;white-space:nowrap}
+.yu{background:color-mix(in srgb,var(--red) 8%,var(--bg));border-left:4px solid var(--red);border-radius:6px;padding:12px 14px;font:16px/1.75 "Nanum Myeongjo",serif}
+.yu b{display:block;font:800 17px/1.3 "Nanum Myeongjo",serif;color:var(--red);margin-bottom:4px}
+.yu small{display:block;font:13px/1.5 "Gowun Dodum",sans-serif;color:var(--mute);margin-top:6px}
+.sq{display:flex;gap:3px;align-items:center}.sq i{width:12px;height:12px;border:1px solid #5a5e68;border-radius:2px}.sq i.l0{background:#5a5e68}.sq i.l1{background:#c98a94}.sq i.l2{background:#ff8a98;border-color:#ff8a98}
+.cmpw{overflow-x:auto}
+table.cmp{border-collapse:collapse;width:100%;font-size:15px}
+.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+.cmp th{font-weight:400;color:var(--mute);font-size:13px}
+.cmp td.n{white-space:nowrap;color:var(--red)}
+@media(max-width:600px){.cmp thead{display:none}.cmp tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.cmp td{border:0;padding:2px 0}.cmp td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>1919 <span>만세의 봄</span></h1>
+  <div class="meters" id="meters"></div>
+</header>
+<nav class="tl" id="tl" aria-label="사건 연표"></nav>
+<main id="app"></main>
+<div class="album" id="album" role="dialog" aria-modal="true" aria-label="사료첩"><div class="albox" id="albox"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const DATES=[["1.21","고종 서거"],["2.8","도쿄 선언"],["2.28","선언서 배포"],["3.1","만세 시작"],["3.5","남대문역"],["3.13","귀향"],["3.31","매봉산 횃불"],["4.1","아우내 장터"],["1920","옥중 순국"]];
+const PH={
+p03:{t:"2·8 독립선언서",c:"'全朝鮮靑年獨立團'(조선청년독립단)으로 시작한다. 1919년 2월 8일 도쿄의 조선 유학생들이 발표한 선언서로, 국내 학생들에게 큰 자극이 되었다."},
+p05:{t:"기미독립선언서",c:"끝에 '公約三章'(공약삼장)과 '朝鮮民族代表' 33인의 이름이 있다. 보성사에서 2월 27일 밤 21,000매를 인쇄했다."},
+p04:{t:"태화관의 민족대표(기록화)",c:"한복·양복·승복 차림이 섞여 있다. 천도교·기독교·불교 지도자들이 함께했음을 보여 준다. 3월 1일 오후 2시 만세 삼창 후 체포되었다."},
+p02:{t:"거리를 메운 흰옷의 군중",c:"흰 옷을 입은 수많은 사람과 서양식 건물. 공원을 나온 군중은 여러 갈래로 경성 시내를 행진했다."},
+p01:{t:"총을 든 일본 군인",c:"총검을 든 군인 뒤로 흰 옷의 행인들이 지나간다. 헌병과 군대를 앞세운 무단통치의 거리 풍경이다."},
+p06:{t:"장터 만세와 무력 진압(기록화)",c:"태극기와 '대한독립만세' 깃발을 든 맨손의 군중, 그리고 총을 쏘는 군인. 평화 시위와 무력 진압이 대비된다."},
+p00:{t:"불타 버린 마을",c:"지붕이 내려앉고 세간이 타 버린 초가. 일제는 발포뿐 아니라 방화와 파괴로도 보복했다(자료: 방화 3건, 파괴 4건)."},
+p07:{t:"수감 당시의 유관순",c:"가슴에 '柳寬順' 이름표를 달고 있다. 서대문형무소 수감 당시 사진으로 알려져 있다."}};
+const ORDER=["p03","p05","p04","p02","p01","p06","p00","p07"];
+const MOS=["m1","m2","m3","m4","m5","m6","m7","m8","m9"];
+const LV=["위험을 피함","일부 감수","모두 감수"];
+let S,timer=null;
+const fresh=()=>({scene:"title",line:0,name:"이정희",mom:{},pre:{},cards:[],quiz:0,qn:0,end:"",picked:{},match:null});
+
+/* 결단의 순간: 유관순이 실제로 선택했던 갈림길. o=[선택지, 위험도0~2, 결과], yu=그때 유관순의 선택 */
+const SC={
+s0:{d:0,place:"경성 정동 거리",when:"1919년 1월",img:"p01",src:"근거: 「3.1운동 전개 과정」(헌병무단통치) · 한국민족문화대백과 '유관순' · 뉴시스(2019.3.1, 이화학당 장학생 편입)",
+ lines:["나라를 빼앗긴 지 8년이 넘었다. 거리마다 칼을 찬 헌병과 총을 멘 군인이 서 있다. 조선총독부는 헌병을 앞세워 우리를 다스렸다.",
+ "1월 21일, 고종 황제가 갑자기 세상을 떠났다. 독살되었다는 소문이 경성에 퍼졌다.",
+ "이화학당 학생들은 스스로 흰 상복을 입었다. 오후 3시면 이문회 선배들이 수업을 멈추고 나라를 위한 기도회를 열었다.",
+ "우리 고등과 1학년에는 천안에서 온 유관순이라는 학생이 있다. 장학생으로 편입해 공부하는 아이다. 고향이 가까운데도 나는 아직 그와 말 한마디 제대로 나눠 본 적이 없다.",
+ "그 뒤로 일어난 일들을 나는 늘 조금 떨어진 자리에서 지켜보게 된다. 그리고 그때마다 그와 같은 갈림길에 서게 된다."],next:"s1"},
+s1:{d:1,place:"기숙사의 밤",when:"1919년 2월 중순",img:"p03",src:"근거: 「3.1운동 전개 과정」(2.8독립선언 전달) · 한국민족문화대백과 '유관순'(5인 결사대) · 뉴시스(2019.3.1)",
+ lines:["도쿄에서 놀라운 소식이 건너왔다. 2월 8일, 일본에 유학 중인 조선 학생들이 '조선청년독립단' 이름으로 독립선언서를 발표했다는 것이다.",
+ ["선배","적의 한가운데서 선언을 했대. 천도교와 기독교 지도자들도 손을 잡고 무언가 준비하고 있다는구나."],
+ "기숙사에 소문이 돌았다. 유관순이 서명학, 김복순, 김희자, 국현숙과 '결사대'를 맺었다고. 나라를 위해 필요하다면 목숨도 바치겠다며 몸에 태극기를 지니고 다닌다고.",
+ "아직 아무것도 정해지지 않은 때였다. 언제, 어디서 만세를 부를지도 모르는 채로 그들은 먼저 맹세부터 했다."],
+ mo:{id:"m1",ys:"결사대를 맺고 태극기를 몸에 품었다",t:"태극기를 품을 것인가",ctx:"몸수색에서 태극기가 나오면 퇴학은 물론이고 경찰서로 끌려갈 수 있다.",risk:["퇴학","체포"],
+  o:[["모르는 척하고 공부에 전념한다.",0,"마음은 무거웠지만 아무 일도 일어나지 않았다."],["결사대를 몰래 응원하며 소식만 전한다.",1,"나는 드러나지 않는 자리를 골랐다."],["나도 태극기를 수놓아 옷 안에 품는다.",2,"밤마다 바늘을 잡는 손이 떨렸다. 가슴께가 묵직했다."]],
+  yu:"유관순은 결사대를 맺고 태극기를 몸에 품었다. 거사 날짜도 정해지지 않은 때에, 누구보다 먼저 목숨을 걸겠다고 맹세한 것이다.",cost:"퇴학, 체포"},next:"q1"},
+q1:{d:1,place:"역사 수첩",when:"확인 문제 1",img:"p03",quiz:{q:"3·1운동 민족대표 33인을 낸 종교계가 아닌 것은?",o:["천도교","기독교","불교","유교"],a:3,
+ ex:"천도교 15명, 기독교 16명, 불교 2명(한용운 등)이 민족대표가 되었다. 2월 24일 천도교와 기독교의 합동이 성립되었다."},next:"s2",src:"근거: 「3.1운동 전개 과정」"},
+s2:{d:2,place:"새벽 골목",when:"1919년 2월 27~28일",img:"p05",src:"근거: 「3.1운동 전개 과정」(보성사 인쇄 21,000매, 학생들의 선언서 배포) · 한국민족문화대백과(이화학당 2월 28일 결의)",
+ lines:["2월 27일 저녁, 보성사. 신영구가 오후 5시부터 밤 11시경까지 독립선언서 21,000매를 찍어 냈다.",
+ "2월 28일 밤, 손병희의 집에 모인 민족대표들은 내일 태화관에서 독립을 선언하기로 결의했다. 학생들도 선언서를 나누어 받아 새벽까지 시내 곳곳에 돌렸다.",
+ "같은 날 이화학당 학생들도 모임을 갖고 전교생이 만세에 나서기로 결의했다.",
+ ["선배","{name}, 정동 골목에 선언서를 돌릴 손이 모자라. 사감 선생님 몰래 다녀올 수 있겠니?"]],
+ game:"leaflet",next:"s3"},
+s3:{d:3,place:"태화관과 파고다공원",when:"1919년 3월 1일 오후 2시",img:"p04",src:"근거: 「3.1운동 전개 과정」(태화관 만세 삼창, 육각당 낭독) · 기미독립선언서 공약삼장",
+ lines:["오후 2시, 인사동 태화관. 민족대표들은 선언서 낭독을 생략하고, 한용운의 인사말에 이어 만세 삼창을 했다. 그리고 출동한 일본 경찰에게 붙잡혀 갔다.",
+ "같은 시각 파고다공원. 정오부터 모여든 학생과 군중 사이로 오후 2시 30분경, 육각당에서 선언서 낭독이 시작되었다.",
+ "학교에도 선언서 한 장이 들어왔다. 우리는 숨을 죽이고 돌려 읽었다."],
+ game:"declare",next:"s4"},
+s4:{d:3,place:"이화학당 교문 앞",when:"1919년 3월 1일 오후",img:"p02",src:"근거: 한국민족문화대백과 디지털아카이브 '유관순'(프라이 교장의 만류, 뒷담) · 서울신문(2019.3.7)",
+ lines:["만세를 부르는 행렬이 학교 앞을 지나간다. 프라이 교장 선생님이 학생들 앞을 막아섰다.",
+ ["프라이 교장","나를 밟고 넘어갈 테면 가라."],
+ "학생들을 아끼는 마음에서 나온 말이었다. 교문은 잠겨 있었다."],
+ mo:{id:"m2",ys:"교장의 만류를 뿌리치고 뒷담을 넘었다",t:"스승의 만류를 뿌리치고 담을 넘을 것인가",ctx:"학교는 우리에게 배움의 유일한 길이다. 장학금으로 공부하는 학생이라면 더욱 그렇다. 밖에는 헌병과 경찰이 있다.",risk:["장학금과 학업","스승의 신뢰","체포"],
+  o:[["교장 선생님 말씀대로 기숙사에 남는다.",0,"창밖의 함성이 멀어질 때까지 나는 이불을 머리끝까지 덮었다."],["창문 너머로 행렬에 손을 흔든다.",1,"목이 터져라 외치지는 못했지만, 손은 내렸다 올렸다를 멈추지 못했다."],["뒷담을 넘어 행렬에 합류한다.",2,"담장 위에서 내려다본 거리는 흰 옷으로 가득했다."]],
+  yu:"유관순은 결사대 동무들과 함께 교장의 만류를 뿌리치고 뒷담을 넘어 행렬에 합류했다. 장학생인 그에게 학교는 쉽게 내려놓을 수 있는 자리가 아니었다.",cost:"장학금과 학업, 체포"},next:"s4b"},
+s4b:{d:3,place:"종로와 본정통",when:"1919년 3월 1일 해 질 녘",bg:"city",src:"근거: 「3.1운동 전개 과정」",
+ lines:["군중은 공원을 나와 동서로 나뉘어 경성 시내를 여러 갈래로 행진했다. 본정통에 다시 모인 군중을 경찰과 기마병, 군대가 막아섰다.",
+ "그래도 해 질 녘까지 곳곳에서 만세 소리가 그치지 않았다. 밤에는 양화진과 연희전문학교 부근에서도 학생 수백 명이 만세를 불렀다.",
+ "같은 날 평양, 진남포, 선천, 의주, 원산 등에서도 만세가 울렸다. 하루로 끝날 일이 아니었다."],next:"q2"},
+q2:{d:3,place:"역사 수첩",when:"확인 문제 2",bg:"city",quiz:{q:"3월 1일 파고다공원에서 독립선언서를 낭독한 곳은?",o:["태화관","육각당","보성사","승동예배당"],a:1,
+ ex:"민족대표는 태화관에서 낭독을 생략하고 만세 삼창을 했고, 공원에서는 오후 2시 30분경 육각당에서 선언서를 낭독했다."},next:"s5",src:"근거: 「3.1운동 전개 과정」"},
+s5:{d:4,place:"남대문역 앞",when:"1919년 3월 5일 아침",bg:"station",src:"근거: 한국민족문화대백과 '유관순'(3월 5일 학생 연합 시위, 검거) · 서울신문(2019.3.7)",
+ lines:["3월 1일 이후 경찰은 학생들을 잡아들이기 시작했다. 우리 학교 학생 몇도 이미 끌려갔다는 말이 돌았다.",
+ "3월 5일, 남대문역 앞에서 학생 연합 시위가 열린다고 했다. 이번에는 학교가 미리 알고 교문을 잠갔다. 선생님들이 교정 곳곳을 지켰다."],
+ mo:{id:"m3",ys:"다시 시위에 나섰다가 경찰에 붙잡혔다",t:"붙잡힐 줄 알면서 다시 나갈 것인가",ctx:"첫날과 달리 이제 경찰은 학생들을 기다리고 있다. 붙잡힌 학생들이 어떤 일을 당하는지 모두 알고 있다.",risk:["체포","고문","퇴학"],
+  o:[["이번에는 학교에 남는다.",0,"남대문역 쪽에서 들려오는 소리에 귀를 막았다."],["역 근처 골목에서 지켜본다.",1,"골목 끝에서 학생들이 끌려가는 것을 보았다."],["다시 대열에 선다.",2,"순사의 손이 내 소매를 스쳤다. 간신히 빠져나왔다."]],
+  yu:"유관순은 다시 나섰고, 만세를 부르다 일본 경찰에게 붙잡혔다. 외국인 선교사들의 요구로 풀려났지만, 붙잡힌다는 것이 무엇인지 몸으로 겪은 뒤였다.",cost:"체포, 고문"},next:"s5b"},
+s5b:{d:4,place:"휴교령",when:"1919년 3월 10일",bg:"station",src:"근거: 「3.1운동 전개 과정」(3월 10일 휴교령) · 서울신문(2019.3.7) · 뉴데일리(2011.9.27)",
+ lines:["3월 10일, 조선총독부는 학생들의 시위를 막으려 휴교령을 내렸다. 기숙사는 짐을 싸는 학생들로 어수선했다.",
+ "학교가 문을 닫으면 고향에서 각자 만세를 부르자고 결의한 학생들이 있다고 했다. 유관순도 그중 하나였다.",
+ "휴교령으로 고향에 돌아간 학생들은 서울의 만세 소식을 전국으로 실어 날랐다."],
+ mo:{id:"m4",ys:"독립선언서를 품고 고향으로 돌아왔다",t:"선언서를 품고 고향에 갈 것인가",ctx:"기차역과 길목마다 검문이 있다. 짐에서 선언서가 나오면 나만이 아니라 집안 전체가 화를 입는다.",risk:["검문","가족의 안전"],
+  o:[["선언서를 태우고 빈손으로 간다.",0,"재가 된 종이를 보며 한참을 앉아 있었다."],["선언서 내용을 외워서 간다.",1,"기차 안에서 공약삼장을 속으로 몇 번이고 되뇌었다."],["선언서를 옷 속에 꿰매어 간다.",2,"검문소를 지날 때 심장 소리가 들킬 것만 같았다."]],
+  yu:"유관순은 독립선언서를 품고 3월 13일 고향 천안 지령리로 돌아왔다. 그리고 곧 고향에서 만세를 준비하기 시작했다.",cost:"검문, 가족의 안전"},next:"s6"},
+s6:{d:5,place:"고향 목천",when:"1919년 3월 하순, 천안",bg:"hills",src:"근거: 서울신문(2019.3.7, 연락원·머릿수건·연락 고을) · 뉴시스(2019.3.1, 사촌 언니 몫까지 연락) · 뉴데일리(2011.9.27)",
+ lines:["나도 고향 천안 목천으로 돌아왔다. 아우내 장터에서 멀지 않은 마을이다.",
+ "교회를 타고 소문이 들려왔다. 3월 16일 밤 지령리 교회에서 유관순이 아버지 유중권, 숙부 유중무, 조인원 등에게 서울 소식을 전했고, 음력 3월 1일 아우내 장날에 만세를 부르기로 했다고.",
+ "며칠 뒤 머리에 수건을 쓴 젊은 여자가 우리 마을 교회를 찾아와 어른들께 거사 날짜를 알리고 떠났다. 아주머니처럼 꾸몄지만 나는 그 얼굴을 알아보았다. 유관순이었다.",
+ "그는 아픈 사촌 언니의 몫까지 떠맡아 혼자서 여러 고을의 교회와 마을을 돌고 있었다. 나는 끝내 말을 걸지 못했다."],
+ pre:"route",
+ mo:{id:"m5",ys:"연락원을 자처해 홀로 여러 고을을 돌았다",t:"이웃 마을에 소식을 전할 것인가",ctx:"밀고 한 번이면 거사 전체가 무너진다. 낯선 마을을 혼자 다니는 사람은 눈에 띄기 쉽다.",risk:["밀고","체포"],
+  o:[["아무에게도 말하지 않고 집에 머문다.",0,"장날까지 남은 날을 손가락으로 세며 지냈다."],["우리 집 식구에게만 알린다.",1,"어머니는 한참 말이 없다가, 흰 옷을 꺼내 손질하기 시작했다."],["이웃 마을을 돌며 소식을 전한다.",2,"고개를 넘을 때마다 뒤를 돌아보았다."]],
+  yu:"유관순은 연락원을 자처해 홀로 여러 고을을 오가며 만세 날짜를 알렸다. 한 사람의 밀고로 모든 것이 끝날 수 있는 길이었다.",cost:"밀고, 체포"},next:"s7"},
+s7:{d:6,place:"매봉산이 보이는 언덕",when:"1919년 3월 31일 밤",bg:"night",src:"근거: 서울신문(2019.3.7, 매봉산 횃불) · 한국민족문화대백과 '아우내장터 독립만세운동' · 「3.1운동 전개 과정」(봉화고변지례)",
+ lines:["거사 전날 밤. 마을 뒷산에 오르자 매봉산 쪽에서 불길이 솟았다. 나중에야 알았다. 그 첫 횃불을 올린 사람이 유관순이었다는 것을.",
+ "변고가 생기면 봉화를 올려 알리던 옛 관례(봉화고변지례)처럼, 횃불은 사방 마을에 내일의 만세를 알리는 신호였다.",
+ "횃불을 든 사람은 어둠 속에서 가장 먼저, 가장 멀리서 보인다."],
+ mo:{id:"m6",ys:"매봉산에 첫 횃불을 올렸다",t:"우리 마을 산에도 응답의 횃불을 올릴 것인가",ctx:"불을 올린 산은 헌병이 가장 먼저 찾아온다. 불을 든 사람의 얼굴도 가장 잘 보인다.",risk:["가장 먼저 눈에 띔","체포"],
+  o:[["창을 닫고 불을 끈다.",0,"방 안은 어두웠지만 창호지 너머가 붉었다."],["언덕에서 몰래 지켜본다.",1,"불빛이 하나 늘 때마다 숨을 삼켰다."],["마을 청년들과 산에 올라 횃불을 올린다.",2,"관솔에 불이 붙는 순간, 내 얼굴이 환해졌다."]],
+  yu:"유관순은 거사 전날 밤 매봉산 봉화대에 올라 만세를 알리는 첫 횃불을 올렸다. 가장 눈에 띄는 자리에 스스로 선 것이다.",cost:"가장 먼저 눈에 띔, 체포"},
+ game:"torch",next:"q3"},
+q3:{d:6,place:"역사 수첩",when:"확인 문제 3",bg:"night",quiz:{q:"자료에 따르면 횃불 독립만세운동이 가장 많이(338회) 일어난 도는?",o:["충청남도","함경북도","전라남도","경상남도"],a:0,
+ ex:"충남에서는 12개 군 64개 면 216개 마을에서 338회의 횃불 만세가 일어났다. 4월 4일에는 예산·홍성·당진 60곳의 산 위에서 횃불이 올랐다."},next:"s8",src:"근거: 「3.1운동 전개 과정」"},
+s8:{d:7,place:"아우내 장터",when:"1919년 4월 1일 (음력 3월 1일)",img:"p06",src:"근거: 뉴데일리(2011.9.27) · 한국민족문화대백과 '아우내 독립만세운동'",
+ lines:["장날 아침, 장꾼 차림의 사람들이 천안·청주·진천 방면에서 모여들었다. 나도 어머니와 함께 장터로 갔다.",
+ "조인원이 긴 장대에 큰 태극기를 달아 세우고 독립선언서를 읽은 뒤 만세를 선창했다. 군중은 3,000명으로 불어났다.",
+ "군중의 맨 앞에서 유관순이 미리 만들어 온 태극기를 나눠 주고 있었다. 나는 사람들 틈에서 그 모습을 보았다."],
+ mo:{id:"m7",ys:"군중의 맨 앞에서 태극기를 흔들었다",t:"어디에 설 것인가",ctx:"헌병주재소는 장터에서 멀지 않다. 맨 앞줄은 가장 먼저 총구를 마주하는 자리다.",risk:["총칼 앞의 맨 앞줄"],
+  o:[["장터 끝에서 지켜본다.",0,"함성은 들렸지만 내 목소리는 그 안에 없었다."],["군중 한가운데서 만세를 부른다.",1,"수천 명의 목소리에 내 목소리가 섞였다."],["맨 앞줄로 나가 태극기를 받아 든다.",2,"앞을 가로막는 사람이 아무도 없었다. 헌병주재소가 똑똑히 보였다."]],
+  yu:"유관순은 군중의 맨 앞에서 태극기를 흔들며 만세를 외치고 행진을 이끌었다.",cost:"총칼 앞의 맨 앞줄"},next:"s9"},
+s9:{d:7,place:"병천 헌병주재소 앞",when:"1919년 4월 1일 오후",img:"p06",src:"근거: 서울신문(2019.3.7, 경성복심법원 판결문 인용) · 뉴데일리(2011.9.27) · 한국민족문화대백과",
+ lines:["군중은 만세를 부르며 헌병주재소 쪽으로 나아갔다. 그때 헌병들이 군중을 향해 총을 쏘고 총검을 휘둘렀다.",
+ "이날 19명이 그 자리에서 목숨을 잃고 30여 명이 다쳤다. 유관순의 아버지 유중권과 어머니 이소제도 그 가운데 있었다.",
+ "훗날 법정에서 유관순은, 헌병이 군중을 향해 총을 겨누었을 때 그것을 막으려고 나섰다고 진술했다."],
+ mo:{id:"m8",ys:"부모를 잃고도 물러서지 않다 붙잡혔다",t:"총성이 울린 뒤, 남을 것인가",ctx:"사람들이 쓰러지고 있다. 여기 남는다는 것은 목숨을 건다는 뜻이다.",risk:["생명"],
+  o:[["몸을 숨겨 장터를 빠져나간다.",0,"뒤에서 들리는 총소리를 등지고 달렸다."],["다친 사람을 부축해 함께 피한다.",1,"피 묻은 손으로 낯선 아저씨의 팔을 붙들었다."],["물러서지 않고 만세를 부른다.",2,"총구가 나를 향했다. 그래도 입을 다물 수 없었다."]],
+  yu:"유관순은 눈앞에서 부모를 잃었다. 그런데도 물러서지 않았고, 주동자로 붙잡혀 끌려갔다.",cost:"생명, 가족"},next:"END"},
+e_arrest:{d:7,place:"헌병분견소",when:"1919년 4월 1일 밤",bg:"night",src:"근거: 「3.1운동 전개 과정」(신문조사, 30~90도 태형)",
+ lines:["{name}도 그날 밤 붙잡혀 헌병분견소로 끌려갔다. 두 차례 신문을 받은 뒤 태형 30도를 맞고 풀려났다.",
+ "당시 붙잡힌 사람들 가운데 많은 이가 재판도 없이 즉결처분으로 30~90도의 태형을 받았다. 태형은 만세운동을 꺾으려는 주요 수단이었다.",
+ "매를 맞는 내내 나는 맨 앞줄에 서 있던 그 얼굴을 떠올렸다."],next:"s10"},
+e_witness:{d:7,place:"산길",when:"1919년 4월 1일 밤",bg:"hills",src:"근거: 「3.1운동 전개 과정」(소식의 전파)",
+ lines:["{name}은 사람들 틈에 섞여 산길로 몸을 피했다. 그날 본 것을 잊지 않으려 일기장에 모두 적었다.",
+ "보도는 막혀 있었지만 장꾼과 이웃의 입을 타고 아우내의 소식은 이웃 고을로 퍼져 나갔다.",
+ "일기장 맨 끝에 나는 한 줄을 더 적었다. 나는 무서웠고, 그는 무섭지 않았을까."],next:"s10"},
+s10:{d:8,place:"짓밟힌 마을",when:"1919년 4~5월",img:"p00",src:"근거: 「3.1운동 전개 과정」(탄압 통계, 만세 횟수)",
+ lines:["일제는 경찰과 헌병뿐 아니라 군대, 소방조, 일본인 민간인까지 동원해 만세 군중을 짓눌렀다. 4월에는 일본에서 6개 대대가 더 건너왔다.",
+ "무력 발포 254건, 총검 살상 41건, 방화 3건, 파괴 4건. 불타 버린 마을도 있었다.",
+ "그래도 5월 말까지 전국에서 1,744회 만세 소리가 울렸다. 사전에 막혀 외치지 못한 경우도 310회였다."],next:"q4"},
+q4:{d:8,place:"역사 수첩",when:"확인 문제 4",img:"p00",quiz:{q:"자료에 따르면 1919년 5월 말까지 전국에서 독립만세를 부른 횟수는?",o:["310회","423회","1,744회","21,000회"],a:2,
+ ex:"전국 1,744회. 그중 경성과 경기가 423회로 가장 많았다. 310회는 사전에 제지된 경우, 21,000은 인쇄된 선언서 매수다."},next:"s11",src:"근거: 「3.1운동 전개 과정」"},
+s11:{d:8,place:"공주와 경성의 법정",when:"1919년 5~6월",img:"p07",src:"근거: 한국민족문화대백과 '유관순'(5년형·3년형, 상고하지 않음) · 뉴시스(2019.2.28, 법정 항변)",
+ lines:["유관순은 공주지방법원에서 징역 5년, 경성복심법원에서 징역 3년을 선고받았다.",
+ "법정에서 그는 제 나라를 찾으려 정당한 일을 했는데 어째서 무기로 내 민족을 죽이느냐고 따졌다.",
+ "함께 재판받은 이들은 모두 고등법원에 상고했다. 상고하면 형이 줄어들지도 모른다. 신문 한 귀퉁이로 소식을 읽으며 나는 생각했다. 내가 저 자리에 있었다면?"],
+ mo:{id:"m9",ys:"상고하지 않고 옥중에서도 만세를 불렀다",t:"만약 나라면, 상고할 것인가",ctx:"상고는 형을 줄일 기회다. 그러나 상고한다는 것은 일본 법정에 나를 심판할 권리가 있다고 인정하는 일이기도 하다.",risk:["더 긴 옥살이","옥중의 고문"],
+  o:[["상고해서 형을 줄인다.",0,"살아서 나가는 것도 싸움이라고 나는 생각했다."],["가족과 의논하며 망설인다.",1,"답을 정하지 못한 채 신문을 접었다."],["상고하지 않는다.",2,"그 선택이 무엇을 뜻하는지 생각하니 손끝이 차가워졌다."]],
+  yu:"유관순은 일제의 재판권을 인정하지 않는다며 상고하지 않았다. 서대문형무소에 갇혀서도 1920년 3월 1일, 만세 1주년에 옥중에서 다시 만세를 불렀다.",cost:"더 긴 옥살이, 옥중의 고문"},next:"s11b"},
+s11b:{d:8,place:"서대문형무소",when:"1920년 9월 28일",img:"p07",src:"근거: 한국민족문화대백과 '유관순' · '아우내장터 독립만세운동'",
+ lines:["1920년 9월 28일, 유관순은 서대문형무소에서 순국했다. 열여덟 살(만 17세)이었다.",
+ "나와 같은 교실에 앉아 있던, 나와 같은 나이의 학생이었다."],next:"s12"},
+s12:{d:8,place:"끝내 부치지 못한 편지",when:"유관순에게",bg:"spring",src:"근거: 「3.1운동 전개 과정」(3.1운동의 의의)",lines:[],next:"match"}
+};
+
+const ROUTE=[["목천",330,180,"아우내 서북쪽 고을. 내가 사는 마을이다."],["연기",170,300,"서쪽 고을."],["청주",560,330,"동쪽 큰 고을."],["진천",600,150,"동북쪽 고을."],["안성",350,70,"북쪽 고을."]];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fill=t=>esc(t).replaceAll("{name}",esc(S.name));
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1900)};
+const KEY="m1919v2";
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const dots=l=>"●".repeat(l+1)+"○".repeat(2-l);
+const moList=()=>MOS.map(id=>Object.values(SC).find(s=>s.mo&&s.mo.id===id));
+function unlock(p){if(p&&!S.cards.includes(p)){S.cards.push(p);setTimeout(()=>toast("사료 카드 획득: "+PH[p].t),400)}}
+
+function meters(){
+  const done=Object.keys(S.mom).length;
+  $("meters").innerHTML=`<span class="m">결단의 순간 ${done}/9</span><span class="sq" aria-label="나의 선택 위험도">${MOS.map(id=>`<i class="${S.mom[id]!=null?"l"+S.mom[id]:""}"></i>`).join("")}</span><button class="albumBtn" id="openAlbum">사료첩 ${S.cards.length}/8</button>`;
+  $("openAlbum").onclick=openAlbum;
+  const d=SC[S.scene]?SC[S.scene].d:(S.scene==="title"?-1:9);
+  $("tl").innerHTML=DATES.map(([a,b],i)=>`<div class="${i<d?"past":""} ${i===d?"now":""}"><b>${a}</b>${b}</div>`).join("");
+  const now=$("tl").querySelector(".now");if(now)now.scrollIntoView({block:"nearest",inline:"center"});
+}
+
+function backdrop(kind){
+  let r=7;const rnd=()=>(r=r*16807%2147483647)/2147483647;
+  const ppl=(n,y0,y1,col)=>{let g="";for(let i=0;i<n;i++){const x=rnd()*800,y=y0+rnd()*(y1-y0),k=.6+(y-y0)/(y1-y0)*.8;g+=`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${k.toFixed(2)})"><circle cy="-30" r="7" fill="#2b2b2b"/><path d="M-9 -22h18l6 30h-30z" fill="${col}"/></g>`}return g};
+  const sky={city:["#e9b38a","#7d6a8f"],station:["#dfe6ee","#b7c4d3"],hills:["#e8eef0","#c7d6cf"],night:["#0b1024","#1d2547"],spring:["#fdf2f4","#e3eef4"]}[kind];
+  let body="";
+  if(kind==="city")body=`<path d="M0 300V200h90v-40h60v40h70v-70h40l20-30 20 30v70h90v-50h80v50h100v-90h60v90h170v100z" fill="#3a3443"/>${ppl(70,330,440,"#f4f1ea")}<rect y="440" width="800" height="60" fill="#5a4f5e"/>`;
+  if(kind==="station")body=`<rect x="250" y="150" width="300" height="150" fill="#8b5a44"/><path d="M230 155l170-70 170 70z" fill="#5b3d31"/><circle cx="400" cy="125" r="18" fill="#f4efe4" stroke="#5b3d31" stroke-width="4"/><path d="M400 125v-10M400 125h8" stroke="#333" stroke-width="2"/>${[290,350,430,490].map(x=>`<rect x="${x}" y="200" width="26" height="50" rx="12" fill="#f0e6c8"/>`).join("")}<rect y="300" width="800" height="200" fill="#9a958c"/>${ppl(90,320,470,"#f7f5ef")}`;
+  if(kind==="hills"||kind==="spring")body=`<path d="M0 260Q160 170 330 240T800 220V500H0z" fill="#9fb8a5"/><path d="M0 330Q220 270 420 320T800 300V500H0z" fill="#7a9a82"/><g transform="translate(520 250)"><rect x="-30" y="0" width="60" height="45" fill="#efe9dc"/><path d="M-40 2L0-30L40 2z" fill="#6d5a48"/><path d="M0-30v-34M-10-52h20" stroke="#3b3b3b" stroke-width="4"/></g>${[160,250,640].map(x=>`<g transform="translate(${x} 330)"><rect x="-26" y="0" width="52" height="30" fill="#e8e0cf"/><path d="M-36 4Q0-26 36 4z" fill="#b99b63"/></g>`).join("")}${kind==="spring"?Array.from({length:40},()=>`<circle cx="${(rnd()*800).toFixed(0)}" cy="${(260+rnd()*180).toFixed(0)}" r="${(3+rnd()*5).toFixed(1)}" fill="#f5b7c6"/>`).join(""):""}`;
+  if(kind==="night")body=Array.from({length:50},()=>`<circle cx="${(rnd()*800).toFixed(0)}" cy="${(rnd()*200).toFixed(0)}" r="${(rnd()*1.4+.3).toFixed(1)}" fill="#fff" opacity=".7"/>`).join("")+`<path d="M0 360L120 280L230 330L400 190L560 320L680 270L800 330V500H0z" fill="#070a16"/>`;
+  return `<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice" role="img" aria-label="장면 그림"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="800" height="500" fill="url(#sk)"/>${body}</svg>`;
+}
+const TABS='<i class="tab a"></i><i class="tab b"></i><i class="tab c"></i><i class="tab d"></i>';
+function picHTML(sc){
+  if(sc.img)return `<figure style="margin:0"><div class="pic">${TABS}<img src="img/${sc.img}.jpg" alt="${esc(PH[sc.img].t)}"></div><figcaption>${esc(PH[sc.img].t)} · 독립기념관 소장 사진</figcaption></figure>`;
+  return `<figure style="margin:0"><div class="pic" id="pic">${TABS}${backdrop(sc.bg||"hills")}</div><figcaption>장면 삽화</figcaption></figure>`;
+}
+
+function render(){
+  clearInterval(timer);meters();save();
+  if(S.scene==="title")return titleScreen();
+  if(S.scene==="match")return matchScreen();
+  if(S.scene==="result")return resultScreen();
+  const sc=SC[S.scene];unlock(sc.img);
+  const lines=(sc.lines||[]).map(l=>typeof l==="string"?["",l]:l);
+  if(S.scene==="s12")letterLines(lines);
+  const shown=lines.slice(0,S.line+1);
+  const who=w=>w?`<span class="who">${esc(w)}</span>`:"";
+  $("app").innerHTML=`<div class="stage"><div>${picHTML(sc)}</div><section><h2 class="place">${esc(sc.place)}</h2><p class="when">${esc(sc.when)}</p>
+   <div class="diary"><div class="log" id="log">${shown.map((l,i)=>`<p class="ln ${i<shown.length-1?"old":""}">${who(l[0])}${fill(l[1])}</p>`).join("")}</div>
+   <div class="ctl" id="ctl"></div></div><p class="src">${esc(sc.src||"")}</p></section></div>`;
+  const log=$("log");log.scrollTop=log.scrollHeight;
+  const ctl=$("ctl");
+  if(S.line<lines.length-1){ctl.innerHTML=`<button class="btn" id="nx">계속 ▸</button>`;$("nx").onclick=()=>{S.line++;render()};$("nx").focus({preventScroll:true});return}
+  if(sc.quiz)return quiz(sc,ctl);
+  if(sc.pre&&!S.pre[S.scene])return GAMES[sc.pre](ctl,()=>{S.pre[S.scene]=1;render()});
+  const after=()=>{if(sc.game)GAMES[sc.game](ctl,()=>next(sc));else next(sc)};
+  if(sc.mo&&S.mom[sc.mo.id]==null)return moment(sc.mo,ctl,after);
+  if(sc.game)return GAMES[sc.game](ctl,()=>next(sc));
+  ctl.innerHTML=`<button class="btn" id="nx">${sc.next==="match"?"사진 활동으로 ▸":"다음 장면 ▸"}</button>`;$("nx").onclick=()=>next(sc);
+}
+function next(sc){let to=sc.next;if(to==="END"){const t=MOS.reduce((a,id)=>a+(S.mom[id]||0),0);to=(S.mom.m8===2||t>=12)?"e_arrest":"e_witness";S.end=to}go(to)}
+function go(id){S.scene=id;S.line=0;render();window.scrollTo({top:0})}
+
+function moment(m,ctl,after){
+  ctl.innerHTML=`<div class="mo"><p class="tag">결단의 순간 ${MOS.indexOf(m.id)+1}/9</p><h3>${esc(m.t)}</h3><p class="note" style="color:var(--ink)">${esc(m.ctx)}</p>
+   <div class="risk" aria-label="잃을 수 있는 것">${m.risk.map(x=>`<span>${esc(x)}</span>`).join("")}</div>
+   ${m.o.map((o,i)=>`<button class="btn ghost choice" data-i="${i}"><span>${esc(o[0])}</span><small class="lv" title="감수하는 위험">${dots(o[1])}</small></button>`).join("")}</div>`;
+  ctl.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{
+    const o=m.o[+b.dataset.i];S.mom[m.id]=o[1];save();meters();
+    ctl.innerHTML=`<p class="ln">${esc(o[2])}</p><div class="yu"><b>그때 유관순은</b>${esc(m.yu)}<small>유관순이 걸었던 것: ${esc(m.cost)} · 나의 선택: ${LV[o[1]]}</small></div><button class="btn" id="nx">계속 ▸</button>`;
+    $("nx").onclick=after;$("nx").focus({preventScroll:true});
+  });
+}
+
+function letterLines(lines){
+  if(lines.length)return;
+  const full=MOS.filter(id=>S.mom[id]===2).length;
+  const mine=full>=7?"나도 몇 번은 너와 같은 쪽을 골랐어. 그런데 그때마다 무릎이 떨렸어. 너는 그 떨림을 몇 번이나, 얼마나 오래 견뎠던 걸까.":full>=4?"나는 어떤 순간엔 앞으로 나갔고, 어떤 순간엔 물러섰어. 물러설 때마다 맨 앞에 있던 네 뒷모습이 떠올랐어.":"나는 대부분의 순간에 물러서는 쪽을 골랐어. 그래서 알아. 그 갈림길이 얼마나 무서웠는지, 네가 고른 길이 얼마나 무거웠는지.";
+  lines.push(["","유관순에게. 같은 교실에 앉아 있었는데도 나는 끝내 너에게 말 한마디 건네지 못했어. "+mine+" 너는 아홉 번의 갈림길에서 한 번도 쉬운 쪽을 고르지 않았지. — {name}"]);
+  lines.push(["","3·1운동의 결과 상하이에서 여러 임시정부를 통합한 대한민국임시정부가 세워졌다. 처음으로 공화정을 근간으로 한 정부였다."]);
+  lines.push(["","농민·노동·학생·여성 등 각 계층의 민족운동이 이어졌고, 1920년 봉오동 전투와 청산리 대첩으로 이어지는 무장 투쟁에도 힘이 되었다."]);
+  lines.push(["","중국, 인도, 필리핀, 아랍의 민족운동에도 영향을 주었다. 비폭력·평화의 독립운동이라는 점에서 세계 민족운동사의 새 장을 열었다."]);
+  lines.push(["","이제 사료첩의 사진들을 다시 살펴보며, 각 사진이 어떤 장면인지 추측해 보자."]);
+}
+
+function quiz(sc,ctl){
+  const q=sc.quiz;
+  ctl.innerHTML=`<p class="ln" style="margin:0"><b>${esc(q.q)}</b></p>`+q.o.map((o,i)=>`<button class="btn ghost" data-i="${i}">${esc(o)}</button>`).join("")+`<div id="qres"></div>`;
+  ctl.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,ok=i===q.a;S.qn++;if(ok)S.quiz++;
+    ctl.querySelectorAll("[data-i]").forEach(x=>x.disabled=true);
+    $("qres").innerHTML=`<p class="${ok?"ok":"bad"}"><b>${ok?"맞았어요.":"아쉬워요. 정답은 "+esc(q.o[q.a])+"."}</b> ${esc(q.ex)}</p><button class="btn" id="nx">계속 ▸</button>`;
+    $("nx").onclick=()=>go(sc.next);$("nx").focus({preventScroll:true});
+  });
+}
+
+const GAMES={
+ leaflet(ctl,done){
+  let got=0,near=0,p=4;const D=new Set();
+  const draw=()=>{ctl.innerHTML=`<p class="note">순사의 등불이 비추는 집은 피해서, 선언서 6장을 대문 틈으로 밀어 넣으세요. <b>${got}/6</b></p>
+   <div class="grid3">${Array.from({length:9},(_,i)=>`<button class="house ${i===p?"lit":""} ${D.has(i)?"done":""}" data-h="${i}" aria-label="집 ${i+1}"><svg viewBox="0 0 46 30"><path d="M3 14Q23 0 43 14z" fill="#b99b63"/><rect x="9" y="13" width="28" height="16" fill="currentColor" opacity=".25"/></svg>${D.has(i)?"전달함":i===p?"등불!":"집 "+(i+1)}</button>`).join("")}</div><p class="note" id="lmsg"></p>`;
+   ctl.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{const i=+b.dataset.h;if(D.has(i))return;
+     if(i===p){near++;draw();$("lmsg").innerHTML='<span class="bad">등불이 비추고 있어! 들킬 뻔했다.</span>';return}
+     D.add(i);got++;if(got>=6){clearInterval(timer);finish()}else draw()})};
+  const finish=()=>{ctl.innerHTML=`<p class="ln">${near===0?"한 번도 들키지 않고":"몇 번이나 들킬 뻔했지만"} 선언서를 모두 돌렸다. 기숙사로 돌아와서도 한참 동안 손이 떨렸다. 3월 1일 아침, 경성의 대문마다 선언서가 꽂혀 있었다.</p><button class="btn" id="nx">계속 ▸</button>`;$("nx").onclick=done};
+  draw();
+  timer=setInterval(()=>{const nb=[p-3,p+3,p%3?p-1:-1,p%3<2?p+1:-1].filter(x=>x>=0&&x<9);p=nb[Math.floor(Math.random()*nb.length)];const m=$("lmsg")?.innerHTML||"";draw();if($("lmsg"))$("lmsg").innerHTML=m},1100);
+ },
+ declare(ctl,done){
+  const C=[["오늘 우리의 이번 거사는 정의·인도·생존·영광을 위한 민족 전체의 요구이니, 오직 ___의 정신을 발휘할 것이요, 결코 배타적 감정으로 치닫지 말라.",["복수","자유","무력"],1],
+   ["___, 민족의 정당한 의사를 시원스럽게 발표하라.",["날이 밝을 때까지","총독이 허락할 때까지","최후의 한 사람까지, 최후의 한 순간까지"],2],
+   ["모든 행동은 가장 ___를 존중하여, 우리의 주장과 태도를 어디까지나 떳떳하고 정당하게 하라.",["질서","속도","비밀"],0]];
+  const sel=[-1,-1,-1];
+  const draw=()=>{ctl.innerHTML=`<p class="clause"><b>우리는 이에 우리 조선이 독립국임과 조선인이 자유민임을 선언한다.</b></p><p class="note">선언서 끝의 공약삼장을 완성하세요.</p>`+
+   C.map((c,i)=>`<div class="clause">${i+1}. ${esc(c[0]).replace("___",`<b>${sel[i]>=0?esc(c[1][sel[i]]):"( ? )"}</b>`)}<div class="opts">${c[1].map((o,j)=>`<button class="opt ${sel[i]===j?(j===c[2]?"sel":"wrong"):""}" data-c="${i}" data-o="${j}">${esc(o)}</button>`).join("")}</div></div>`).join("")+
+   (sel.every((s,i)=>s===C[i][2])?`<p class="ok">공약삼장을 완성했다. '최후의 한 사람까지'라는 구절이 오래 마음에 남았다.</p><button class="btn" id="nx">계속 ▸</button>`:"");
+   ctl.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{sel[+b.dataset.c]=+b.dataset.o;draw()});
+   if($("nx"))$("nx").onclick=done};
+  draw();
+ },
+ route(ctl,done){
+  const seen=new Set();
+  const draw=()=>{
+   $("pic").innerHTML=TABS+`<svg viewBox="0 0 800 500" role="img" aria-label="유관순의 연락 길 지도"><rect width="800" height="500" fill="#e6ece4"/><path d="M0 420Q200 380 400 430T800 400V500H0z" fill="#cfdccb"/>${ROUTE.map(([n,x,y])=>`<line x1="400" y1="260" x2="${x}" y2="${y}" stroke="${seen.has(n)?"#c8102e":"#8f9c8f"}" stroke-width="${seen.has(n)?5:2}" stroke-dasharray="${seen.has(n)?"none":"8 6"}"/>`).join("")}<circle cx="400" cy="260" r="18" fill="#1f4fa8" stroke="#333" stroke-width="2"/><text x="400" y="304" text-anchor="middle" font-size="24" font-family="Gowun Dodum" fill="#222" style="paint-order:stroke;stroke:#e6ece4;stroke-width:5px">아우내</text>${ROUTE.map(([n,x,y])=>`<g data-r="${n}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="26" fill="transparent"/><circle cx="${x}" cy="${y}" r="12" fill="${seen.has(n)?"#c8102e":"#fff"}" stroke="#333" stroke-width="2"/><text x="${x}" y="${y+36}" text-anchor="middle" font-size="24" font-family="Gowun Dodum" fill="#222" style="paint-order:stroke;stroke:#e6ece4;stroke-width:5px">${n}</text></g>`).join("")}</svg>`;
+   $("pic").querySelectorAll("[data-r]").forEach(g=>g.onclick=()=>{seen.add(g.dataset.r);draw()});
+   const all=seen.size===ROUTE.length;
+   ctl.innerHTML=`<p class="note">유관순이 연락을 위해 오간 고을입니다. 지도나 아래 버튼을 눌러 그 길을 따라가 보세요. <b>${seen.size}/5</b></p>`+
+    ROUTE.map(([n,,,d])=>`<button class="btn ghost choice" data-b="${n}" style="${seen.has(n)?"border-color:var(--red)":""}"><span><b>${n}</b> — ${d}</span><small>${seen.has(n)?"지나감":""}</small></button>`).join("")+
+    (all?`<p class="ln">다섯 고을을 잇는 이 길을, 열일곱 살 학생이 혼자 헌병의 눈을 피해 걸었다. 수건으로 얼굴을 가리고, 만나는 사람이 밀고하지 않기를 바라면서.</p><button class="btn" id="nx">계속 ▸</button>`:"");
+   ctl.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{seen.add(b.dataset.b);draw()});
+   if(all)$("nx").onclick=done;
+  };
+  draw();
+ },
+ torch(ctl,done){
+  const H=[[400,190,"매봉산"],[110,285],[230,335],[570,325],[690,275],[300,262],[495,262]];
+  const lit=new Set([0]);
+  const draw=()=>{
+   const marks=H.map(([x,y,n],i)=>`<g data-t="${i}" style="cursor:pointer"><circle cx="${x}" cy="${y-10}" r="40" fill="transparent"/>${lit.has(i)?`<circle cx="${x}" cy="${y-16}" r="42" fill="#ffb24a" opacity=".22"/><path class="flame" d="M${x} ${y-44}C${x+17} ${y-22} ${x+11} ${y} ${x} ${y}C${x-11} ${y} ${x-17} ${y-22} ${x} ${y-44}z" fill="#ffb24a"/>`:`<path d="M${x-3} ${y}v-16h6v16z" fill="#8a7a6a"/><circle cx="${x}" cy="${y-20}" r="5" fill="#8a7a6a"/>`}${n?`<text x="${x}" y="${y+34}" text-anchor="middle" font-size="24" fill="#e9e6ff" font-family="Gowun Dodum">${n}</text>`:""}</g>`).join("");
+   $("pic").innerHTML=TABS+backdrop("night").replace("</svg>",marks+"</svg>");
+   $("pic").querySelectorAll("[data-t]").forEach(g=>g.onclick=()=>{lit.add(+g.dataset.t);draw()});
+   const all=lit.size===H.length,mine=S.mom.m6===2;
+   ctl.innerHTML=`<p class="note">매봉산에 첫 불이 올랐습니다. 그림 속 봉우리를 눌러 하나둘 응답하는 횃불을 세어 보세요. <b>${lit.size}/${H.length}</b></p>`+
+    (all?`<p class="ln">사방의 산마루에서 횃불이 타올랐다. 어둠 속에서 '대한독립만세' 소리가 메아리쳤다. ${mine?"그 불빛 가운데 하나는 내가 올린 것이었다.":"나는 그 불빛을 멀리서 하나하나 세었다."} 모든 불빛은 매봉산의 첫 불에서 시작되었다.</p><button class="btn" id="nx">계속 ▸</button>`:`<button class="btn ghost" id="auto">남은 봉우리를 모두 보기</button>`);
+   if(all)$("nx").onclick=done;else $("auto").onclick=()=>{H.forEach((_,i)=>lit.add(i));draw()};
+  };
+  draw();
+ }
+};
+
+function titleScreen(){
+  $("app").innerHTML=`<div class="title"><div>${picHTML({img:"p06"})}</div><section>
+   <h2>1919, 나는 유관순의 동급생이었다</h2>
+   <p class="lead">당신은 이화학당 고등과 1학년, 유관순 열사와 같은 반 학생입니다. 고향도 가까운 천안 목천이지만 그와 말을 나눠 본 적은 없습니다.</p>
+   <p class="lead">1919년 1월부터 1920년 가을까지, 당신은 유관순이 섰던 아홉 번의 갈림길에 똑같이 서게 됩니다. 먼저 스스로 선택하고, 그다음 그때 유관순이 무엇을 택했고 무엇을 걸었는지 확인하세요.</p>
+   <label class="f" for="nm">나의 이름</label><input type="text" id="nm" maxlength="8" value="${esc(S.name)}">
+   <div class="ctl" style="grid-template-columns:repeat(auto-fit,minmax(10em,max-content))"><button class="btn" id="start">1919년 1월로 ▸</button>${localSaved()?`<button class="btn ghost" id="cont">이어 하기</button>`:""}</div>
+   <p class="small" style="margin-top:14px">나는 가상의 인물이며, 유관순·조인원·유중권 등은 실존 인물입니다. 실존 인물의 행적은 사료를 바탕으로 했고, 나의 경험과 대사는 창작입니다. 사진: 독립기념관 소장 자료(수업 자료집).</p>
+  </section></div>`;
+  $("start").onclick=()=>{const nm=$("nm").value.trim()||"이정희";S=fresh();S.name=nm;go("s0")};
+  if($("cont"))$("cont").onclick=()=>{S=Object.assign(fresh(),localSaved());render()};
+}
+function localSaved(){try{const s=JSON.parse(localStorage.getItem(KEY)||"null");return s&&s.scene&&s.scene!=="title"?s:null}catch(e){return null}}
+
+function matchScreen(){
+  const opts=["p03","p02","p07","p05","p00","p04","p06","p01"];
+  $("app").innerHTML=`<h2 class="place">사진으로 3·1운동 추측하기</h2><p class="lead">사료첩의 사진을 모두 살펴보며 당시 모습을 추측해 보세요. 각 사진에 알맞은 설명을 고른 뒤 확인을 누르세요.</p>
+   <div class="cards">${ORDER.map((p,i)=>`<div class="card" id="cd${i}"><div class="ph"><img src="img/${p}.jpg" alt="사진 ${i+1}"></div><select id="sl${i}" aria-label="사진 ${i+1} 설명"><option value="">사진 ${i+1}은…</option>${opts.map(o=>`<option value="${o}" ${S.picked[i]===o?"selected":""}>${esc(PH[o].t)}</option>`).join("")}</select><p id="ex${i}"></p></div>`).join("")}</div>
+   <div class="ctl" style="max-width:420px"><button class="btn" id="chk">확인하기</button></div>`;
+  ORDER.forEach((p,i)=>$("sl"+i).onchange=e=>{S.picked[i]=e.target.value;save()});
+  $("chk").onclick=()=>{let n=0;ORDER.forEach((p,i)=>{const ok=S.picked[i]===p;if(ok)n++;$("cd"+i).className="card "+(ok?"right":"miss");$("ex"+i).innerHTML=`<b class="${ok?"ok":"bad"}">${ok?"정답":"정답: "+esc(PH[p].t)}</b> ${esc(PH[p].c)}`});
+   S.match=n;save();$("chk").textContent=`${n}/8 맞힘 · 결과 보기 ▸`;$("chk").onclick=()=>go("result")};
+}
+function resultScreen(){
+  const ms=moList(),full=MOS.filter(id=>S.mom[id]===2).length,low=MOS.filter(id=>S.mom[id]===0).length;
+  $("app").innerHTML=`<h2 class="place">아홉 번의 갈림길, 나와 유관순</h2><p class="when">${esc(S.name)} · 이화학당 고등과 1학년 · ${S.end==="e_arrest"?"붙잡혀 태형을 견딘 사람":"그날을 기록해 전한 사람"}</p>
+   <div class="res"><div>유관순과 같은 선택<b>${full}/9</b></div><div>위험을 피한 선택<b>${low}/9</b></div><div>역사 수첩<b>${S.quiz}/${S.qn||4}</b></div><div>사진 추측<b>${S.match??0}/8</b></div></div>
+   <div class="cmpw"><table class="cmp"><thead><tr><th>결단의 순간</th><th>나의 선택</th><th>그때 유관순은</th><th>유관순이 걸었던 것</th></tr></thead><tbody>
+   ${ms.map((s,i)=>{const m=s.mo,l=S.mom[m.id],o=l!=null?m.o.find(x=>x[1]===l):null;return `<tr><td data-l="결단의 순간"><b>${i+1}. ${esc(m.t)}</b><br><span class="small">${esc(s.when)}</span></td><td data-l="나의 선택">${o?esc(o[0])+` <span class="lv">${dots(l)}</span>`:"-"}</td><td data-l="그때 유관순은">${esc(m.ys)} <span class="lv">${dots(2)}</span></td><td data-l="유관순이 걸었던 것" class="n">${esc(m.cost)}</td></tr>`}).join("")}
+   </tbody></table></div>
+   <p class="letter">유관순은 아홉 번의 갈림길에서 모두 가장 큰 위험을 감수하는 쪽을 택했다. 그 대가로 학업과 부모와 자유를 잃었고, 끝내 열여덟 살에 목숨을 잃었다. 같은 갈림길에서 내가 망설였던 만큼이 그 선택의 무게다.</p>
+   <h3 style="font:800 22px 'Nanum Myeongjo',serif;margin:20px 0 6px">생각해 볼 질문</h3>
+   <ol><li>아홉 번의 갈림길 가운데 내가 가장 오래 망설인 순간은 언제였나? 그때 무엇을 잃을까 가장 두려웠나?</li><li>유관순이 날짜도 정해지지 않은 2월에 먼저 결사대를 맺은 것과, 4월 1일 맨 앞줄에 선 것은 어떻게 이어져 있을까?</li><li>상고하지 않은 선택은 다른 선택들과 어떤 점에서 다른 종류의 용기였을까?</li><li>열일곱 살의 나라면 지킬 수 있는 신념은 무엇이고, 그 대가는 어디까지 감당할 수 있을까?</li></ol>
+   <div class="ctl" style="max-width:420px"><button class="btn" id="again">처음부터 다시</button></div>`;
+  $("again").onclick=()=>{S=fresh();render()};
+}
+
+function openAlbum(){
+  $("albox").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 class="place" style="font-size:30px">사료첩</h2><button class="btn ghost" id="cls">닫기</button></div>
+   <p class="note">장면을 지나며 모은 사진 ${S.cards.length}/8</p><div class="cards" style="margin-top:12px">${ORDER.map(p=>S.cards.includes(p)?`<div class="card"><div class="ph"><img src="img/${p}.jpg" alt="${esc(PH[p].t)}"></div><p><b>${esc(PH[p].t)}</b><br>${esc(PH[p].c)}</p></div>`:`<div class="card"><div class="ph"><span class="lock">아직 얻지 못한 사진</span></div></div>`).join("")}</div>`;
+  $("album").classList.add("on");$("cls").focus();$("cls").onclick=()=>$("album").classList.remove("on");
+}
+$("album").onclick=e=>{if(e.target.id==="album")$("album").classList.remove("on")};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("album").classList.remove("on")});
+
+const start=d=>{S=Object.assign(fresh(),d&&d.scene?d:{});render()};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
