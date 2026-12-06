@@ -164,6 +164,7 @@ h3.sec{font:800 24px/1.25 "Nanum Myeongjo",serif;margin:26px 0 6px}
 .ring{transform-box:fill-box;transform-origin:center;animation:rg 1.6s ease-out infinite}
 @keyframes rg{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
 @media(prefers-reduced-motion:reduce){.pop,.ring{animation:none}}
+input[type=range]{accent-color:#c8102e}
 </style>
 </head>
 <body>
@@ -175,6 +176,7 @@ h3.sec{font:800 24px/1.25 "Nanum Myeongjo",serif;margin:26px 0 6px}
 <main id="app"></main>
 <div class="album" id="album" role="dialog" aria-modal="true" aria-label="사료첩"><div class="albox" id="albox"></div></div>
 <div class="toast" id="toast" role="status"></div>
+<script src="data/samil.js"></script>
 <script>
 {
 const DATES=[["1.21","고종 서거"],["2.8","도쿄 선언"],["2.28","선언서 배포"],["3.1","만세 시작"],["3.5","남대문역"],["3.13","귀향"],["3.31","매봉산 횃불"],["4.1","아우내 장터"],["1920","옥중 순국"]];
@@ -252,8 +254,9 @@ s5c:{d:4,place:"번져 가는 만세",when:"1919년 3월 1일 ~ 19일",map:1,src
  "고종의 국장을 보러 서울에 왔던 사람들이 만세를 보고 고향으로 돌아갔다. 3월 7일부터는 신문 보도도 시작되었다. 장꾼들은 장에서 장으로 소식을 옮겼다.",
  "만세는 하루하루 새 고을로 번져 갔다."],
  game:"spread",next:"s6"},
-s6:{d:5,place:"고향 목천",when:"1919년 3월 하순, 천안",bg:"hills",src:"근거: 서울신문(2019.3.7, 연락원·머릿수건·연락 고을) · 뉴시스(2019.3.1, 사촌 언니 몫까지 연락) · 뉴데일리(2011.9.27)",
+s6:{d:5,place:"고향 목천",when:"1919년 3월 하순, 천안",bg:"hills",src:"근거: 서울신문(2019.3.7, 연락원·머릿수건·연락 고을) · 뉴시스(2019.3.1, 사촌 언니 몫까지 연락) · 뉴데일리(2011.9.27) · 국사편찬위원회 삼일운동DB(3월 14일 목천면 시위)",
  lines:["나도 고향 천안 목천으로 돌아왔다. 아우내 장터에서 멀지 않은 마을이다.",
+ "이튿날인 3월 14일, 목천보통학교 일대에서 학생과 주민 120명이 만세를 부르다 해산당했다. 우리 마을에서도 만세가 울린 것이다.",
  "교회를 타고 소문이 들려왔다. 3월 16일 밤 지령리 교회에서 유관순이 아버지 유중권, 숙부 유중무, 조인원 등에게 서울 소식을 전했고, 음력 3월 1일 아우내 장날에 만세를 부르기로 했다고.",
  "며칠 뒤 머리에 수건을 쓴 젊은 여자가 우리 마을 교회를 찾아와 어른들께 거사 날짜를 알리고 떠났다. 아주머니처럼 꾸몄지만 나는 그 얼굴을 알아보았다. 유관순이었다.",
  "그는 아픈 사촌 언니의 몫까지 떠맡아 혼자서 여러 고을의 교회와 마을을 돌고 있었다. 나는 끝내 말을 걸지 못했다."],
@@ -261,8 +264,9 @@ s6:{d:5,place:"고향 목천",when:"1919년 3월 하순, 천안",bg:"hills",src:
  mo:{id:"m5",ys:"연락원을 자처해 홀로 여러 고을을 돌았다",t:"이웃 마을에 소식을 전할 것인가",ctx:"밀고 한 번이면 거사 전체가 무너진다. 낯선 마을을 혼자 다니는 사람은 눈에 띄기 쉽다.",risk:["밀고","체포"],
   o:[["아무에게도 말하지 않고 집에 머문다.",0,"장날까지 남은 날을 손가락으로 세며 지냈다."],["우리 집 식구에게만 알린다.",1,"어머니는 한참 말이 없다가, 흰 옷을 꺼내 손질하기 시작했다."],["이웃 마을을 돌며 소식을 전한다.",2,"고개를 넘을 때마다 뒤를 돌아보았다."]],
   yu:"유관순은 연락원을 자처해 홀로 여러 고을을 오가며 만세 날짜를 알렸다. 한 사람의 밀고로 모든 것이 끝날 수 있는 길이었다.",cost:"밀고, 체포"},next:"s7"},
-s7:{d:6,place:"매봉산이 보이는 언덕",when:"1919년 3월 31일 밤",bg:"night",src:"근거: 서울신문(2019.3.7, 매봉산 횃불) · 한국민족문화대백과 '아우내장터 독립만세운동' · 「3.1운동 전개 과정」(봉화고변지례)",
- lines:["거사 전날 밤. 마을 뒷산에 오르자 매봉산 쪽에서 불길이 솟았다. 나중에야 알았다. 그 첫 횃불을 올린 사람이 유관순이었다는 것을.",
+s7:{d:6,place:"매봉산이 보이는 언덕",when:"1919년 3월 31일 밤",bg:"night",src:"근거: 국사편찬위원회 삼일운동DB(3월 28일 입장면·29일 천안 시위) · 서울신문(2019.3.7, 매봉산 횃불) · 한국민족문화대백과 '아우내장터 독립만세운동' · 「3.1운동 전개 과정」(봉화고변지례)",
+ lines:["3월 말, 천안은 들끓고 있었다. 28일 입장에서는 만세를 부르던 사람 셋이 목숨을 잃었고, 29일 천안 읍내 장터에는 3,000명이 모였다.",
+ "거사 전날 밤. 마을 뒷산에 오르자 매봉산 쪽에서 불길이 솟았다. 나중에야 알았다. 그 첫 횃불을 올린 사람이 유관순이었다는 것을.",
  "변고가 생기면 봉화를 올려 알리던 옛 관례(봉화고변지례)처럼, 횃불은 사방 마을에 내일의 만세를 알리는 신호였다.",
  "횃불을 든 사람은 어둠 속에서 가장 먼저, 가장 멀리서 보인다."],
  mo:{id:"m6",ys:"매봉산에 첫 횃불을 올렸다",t:"우리 마을 산에도 응답의 횃불을 올릴 것인가",ctx:"불을 올린 산은 헌병이 가장 먼저 찾아온다. 불을 든 사람의 얼굴도 가장 잘 보인다.",risk:["가장 먼저 눈에 띔","체포"],
@@ -278,9 +282,9 @@ s8:{d:7,place:"아우내 장터",when:"1919년 4월 1일 (음력 3월 1일)",img
  mo:{id:"m7",ys:"군중의 맨 앞에서 태극기를 흔들었다",t:"어디에 설 것인가",ctx:"헌병주재소는 장터에서 멀지 않다. 맨 앞줄은 가장 먼저 총구를 마주하는 자리다.",risk:["총칼 앞의 맨 앞줄"],
   o:[["장터 끝에서 지켜본다.",0,"함성은 들렸지만 내 목소리는 그 안에 없었다."],["군중 한가운데서 만세를 부른다.",1,"수천 명의 목소리에 내 목소리가 섞였다."],["맨 앞줄로 나가 태극기를 받아 든다.",2,"앞을 가로막는 사람이 아무도 없었다. 헌병주재소가 똑똑히 보였다."]],
   yu:"유관순은 군중의 맨 앞에서 태극기를 흔들며 만세를 외치고 행진을 이끌었다.",cost:"총칼 앞의 맨 앞줄"},next:"s9"},
-s9:{d:7,place:"병천 헌병주재소 앞",when:"1919년 4월 1일 오후",img:"p06",src:"근거: 서울신문(2019.3.7, 경성복심법원 판결문 인용) · 뉴데일리(2011.9.27) · 한국민족문화대백과",
+s9:{d:7,place:"병천 헌병주재소 앞",when:"1919년 4월 1일 오후",img:"p06",src:"근거: 국사편찬위원회 삼일운동DB(아우내 장터 시위: 사망 18명, 군 사상자 보고·일람표 기준) · 서울신문(2019.3.7, 경성복심법원 판결문 인용) · 뉴데일리(2011.9.27) · 한국민족문화대백과",
  lines:["군중은 만세를 부르며 헌병주재소 쪽으로 나아갔다. 그때 헌병들이 군중을 향해 총을 쏘고 총검을 휘둘렀다.",
- "이날 19명이 그 자리에서 목숨을 잃고 30여 명이 다쳤다. 유관순의 아버지 유중권과 어머니 이소제도 그 가운데 있었다.",
+ "이날 장터에서 많은 사람이 쓰러졌다. 사망자는 일제 군의 사상자 보고에 18명, 다른 기록에 19명으로 남아 있고, 30여 명이 다쳤다. 유관순의 아버지 유중권과 어머니 이소제도 그 가운데 있었다.",
  "훗날 법정에서 유관순은, 헌병이 군중을 향해 총을 겨누었을 때 그것을 막으려고 나섰다고 진술했다."],
  mo:{id:"m8",ys:"부모를 잃고도 물러서지 않다 붙잡혔다",t:"총성이 울린 뒤, 남을 것인가",ctx:"사람들이 쓰러지고 있다. 여기 남는다는 것은 목숨을 건다는 뜻이다.",risk:["생명"],
   o:[["몸을 숨겨 장터를 빠져나간다.",0,"뒤에서 들리는 총소리를 등지고 달렸다."],["다친 사람을 부축해 함께 피한다.",1,"피 묻은 손으로 낯선 아저씨의 팔을 붙들었다."],["물러서지 않고 만세를 부른다.",2,"총구가 나를 향했다. 그래도 입을 다물 수 없었다."]],
@@ -288,24 +292,25 @@ s9:{d:7,place:"병천 헌병주재소 앞",when:"1919년 4월 1일 오후",img:"
 e_arrest:{d:7,place:"헌병분견소",when:"1919년 4월 1일 밤",map:4,src:"근거: 「3.1운동 전개 과정」(신문조사, 30~90도 태형)",
  lines:["나도 그날 밤 붙잡혀 헌병분견소로 끌려갔다. 두 차례 신문을 받은 뒤 태형 30도를 맞고 풀려났다.",
  "당시 붙잡힌 사람들 가운데 많은 이가 재판도 없이 즉결처분으로 30~90도의 태형을 받았다. 태형은 만세운동을 꺾으려는 주요 수단이었다.",
- "그 무렵 만세는 전국에서 가장 뜨거웠다. 같은 4월 1일 경기 안성 원곡·양성과 강원 횡성에서도 만세가 울렸고, 사흘 뒤 충남 예산·홍성·당진의 산 60곳에서 횃불이 올랐다. 강원 양양에서는 나흘 동안 만세 행진이 이어졌다.",
+ "그 무렵 만세는 전국에서 가장 뜨거웠다. 같은 4월 1일 천안 직산면과 경기 안성 원곡·양성, 강원 횡성에서도 만세가 울렸고, 사흘 뒤 충남 예산·홍성·당진의 산 60곳에서 횃불이 올랐다. 강원 양양에서는 나흘 동안 만세 행진이 이어졌다.",
  "매를 맞는 내내 나는 맨 앞줄에 서 있던 그 얼굴을 떠올렸다."],next:"s10"},
 e_witness:{d:7,place:"산길",when:"1919년 4월 1일 밤",map:4,src:"근거: 「3.1운동 전개 과정」(소식의 전파)",
  lines:["나는 사람들 틈에 섞여 산길로 몸을 피했다. 그날 본 것을 잊지 않으려 일기장에 모두 적었다.",
  "보도는 막혀 있었지만 장꾼과 이웃의 입을 타고 아우내의 소식은 이웃 고을로 퍼져 나갔다.",
- "그 무렵 만세는 전국에서 가장 뜨거웠다. 같은 4월 1일 경기 안성 원곡·양성과 강원 횡성에서도 만세가 울렸고, 사흘 뒤 충남 예산·홍성·당진의 산 60곳에서 횃불이 올랐다. 강원 양양에서는 나흘 동안 만세 행진이 이어졌다.",
+ "그 무렵 만세는 전국에서 가장 뜨거웠다. 같은 4월 1일 천안 직산면과 경기 안성 원곡·양성, 강원 횡성에서도 만세가 울렸고, 사흘 뒤 충남 예산·홍성·당진의 산 60곳에서 횃불이 올랐다. 강원 양양에서는 나흘 동안 만세 행진이 이어졌다.",
  "일기장 맨 끝에 나는 한 줄을 더 적었다. 나는 무서웠고, 그는 무섭지 않았을까."],next:"s10"},
 s10:{d:8,place:"짓밟힌 마을",when:"1919년 4~5월",img:"p00",src:"근거: 「3.1운동 전개 과정」(탄압 통계, 만세 횟수)",
  lines:["일제는 경찰과 헌병뿐 아니라 군대, 소방조, 일본인 민간인까지 동원해 만세 군중을 짓눌렀다. 4월에는 일본에서 6개 대대가 더 건너왔다.",
  "무력 발포 254건, 총검 살상 41건, 방화 3건, 파괴 4건. 불타 버린 마을도 있었다.",
  "그래도 만세는 멈추지 않았다."],next:"s10b"},
-s10b:{d:8,place:"1,744번의 만세",when:"1919년 3월 1일 ~ 5월 31일",map:5,src:"근거: 「3.1운동 전개 과정」(도별 만세 횟수)",
+s10b:{d:8,place:"1,744번의 만세",when:"1919년 3월 1일 ~ 5월 31일",map:5,src:"근거: 「3.1운동 전개 과정」(도별 만세 횟수) · 국사편찬위원회 삼일운동데이터베이스(사건정보·세부장소, 2026.4.10 제공)",
  lines:["3월 26일 이후로는 전국 13도 가운데 10~11개 도에서 날마다 만세가 울렸다. 경기도에서만 하루 22~33회에 이르렀다.",
  "3월 31일부터 4월 4일까지 닷새 동안이 가장 뜨거웠다. 아우내 장터의 그날도 그 한가운데에 있었다.",
- "5월 말까지 전국에서 1,744회 만세 소리가 울렸다. 사전에 막혀 외치지 못한 경우도 310회였다."],
+ "5월 말까지 전국에서 1,744회 만세 소리가 울렸다. 사전에 막혀 외치지 못한 경우도 310회였다.",
+ "오늘날 국사편찬위원회는 일제의 보고서와 판결문, 임시정부 자료, 신문과 선교사 기록을 맞춰 보며 그날의 시위를 하나하나 다시 찾아내고 있다."],
  game:"tally",next:"q4"},
-q4:{d:8,place:"역사 수첩",when:"확인 문제 4",map:5,quiz:{q:"자료에 따르면 1919년 5월 말까지 전국에서 독립만세를 부른 횟수는?",o:["310회","423회","1,744회","21,000회"],a:2,
- ex:"전국 1,744회. 그중 경성과 경기가 423회로 가장 많았다. 310회는 사전에 제지된 경우, 21,000은 인쇄된 선언서 매수다."},next:"s11",src:"근거: 「3.1운동 전개 과정」"},
+q4:{d:8,place:"역사 수첩",when:"확인 문제 4",map:5,quiz:{q:"수업 자료 「3.1운동 전개 과정」에 따르면 1919년 5월 말까지 전국에서 독립만세를 부른 횟수는?",o:["310회","423회","1,744회","21,000회"],a:2,
+ ex:"전국 1,744회. 그중 경성과 경기가 423회로 가장 많았다. 310회는 사전에 제지된 경우, 21,000은 인쇄된 선언서 매수다. 삼일운동데이터베이스는 사건 단위로 세어 다른 숫자를 보여 준다."},next:"s11",src:"근거: 「3.1운동 전개 과정」"},
 s11:{d:8,place:"공주와 경성의 법정",when:"1919년 5~6월",img:"p07",src:"근거: 한국민족문화대백과 '유관순'(5년형·3년형, 상고하지 않음) · 뉴시스(2019.2.28, 법정 항변)",
  lines:["유관순은 공주지방법원에서 징역 5년, 경성복심법원에서 징역 3년을 선고받았다.",
  "법정에서 그는 제 나라를 찾으려 정당한 일을 했는데 어째서 무기로 내 민족을 죽이느냐고 따졌다.",
@@ -363,21 +368,33 @@ const EV=[["경성",37.57,126.98,1,"3.1","경기",1],["해주",38.04,125.71,1,"3
 ["아우내 장터",36.76,127.30,4,"4.1","충남",1],["안성 원곡·양성",37.05,127.18,4,"4.1","경기",-1],["횡성",37.49,127.98,4,"4.1","강원",1],["예산·홍성·당진 횃불",36.62,126.72,4,"4.4","충남",-1],["양양",38.07,128.62,4,"4.4~7","강원",1],["영동 황간",36.23,127.91,4,"4.2~6","충북",1]];
 const PROV=[["경성·경기",37.35,127.15,423],["충북",36.85,127.75,87],["충남",36.5,126.85,193],["전북",35.72,127.1,43],["전남",34.95,126.95,45],["경북",36.3,128.75,122],["경남",35.35,128.3,153],["황해",38.35,125.85,180],["평남",39.25,126.1,118],["평북",40.15,125.4,150],["강원",37.75,128.35,88],["함남",40.05,127.8,85],["함북",41.6,129.3,55]];
 const STAGE_T=["","1919년 3월 1일","3월 1일 ~ 19일","3월 하순 · 횃불 만세","4월 초 · 가장 뜨거웠던 때","5월 말까지 1,744회"];
-function mapSVG(stage,upto){
-  const lim=upto??Infinity;
+const dayOf=t=>{const [m,d]=t.split("~")[0].split(".").map(Number);return ({3:0,4:31,5:61}[m])+d-1};
+const dayLabel=d=>d<31?`3월 ${d+1}일`:d<61?`4월 ${d-30}일`:`5월 ${d-60}일`;
+const CUT={1:0,2:18,3:30,4:34,5:91},PREV={1:-1,2:0,3:18,4:30,5:91};
+const SD=()=>(window.SAMIL&&window.SAMIL.ev)||[];
+function mapStats(cut){let n=0,pmx=0,pmn=0,dmx=0,dmn=0,f=0;for(const e of SD()){if(e[0]>cut)break;n++;pmx+=e[3];pmn+=e[4];dmx+=e[5];dmn+=e[6];f+=e[7]}return {n,pmx,pmn,dmx,dmn,f}}
+function mapCap(cut){const t=mapStats(cut);if(!t.n)return "만세 지도 · 단순화한 지도이며 위치는 대략입니다";
+  return `<b>${dayLabel(cut)}까지</b> 시위 ${t.n.toLocaleString()}건 · 참가 인원(추정 합계) ${t.pmn.toLocaleString()}~${t.pmx.toLocaleString()}명 · 사망 ${t.dmn.toLocaleString()}~${t.dmx.toLocaleString()}명 · 발포 ${t.f}건<br><span id="mapinfo">점을 누르면 그 시위의 기록을 볼 수 있습니다.</span> 자료: 국사편찬위원회 삼일운동데이터베이스(국내, 3~5월)`}
+function mapSVG(stage,cutIn,prevIn){
+  const cut=cutIn??CUT[stage],prev=prevIn??PREV[stage];
   const land="M"+COAST.map(([a,b])=>PJ(a,b).map(v=>v.toFixed(0)).join(" ")).join("L")+"Z";
-  const T=(x,y,t,side,size,col,dy=0)=>`<text x="${(x+side*12).toFixed(0)}" y="${(y+7+dy).toFixed(0)}" text-anchor="${side>0?"start":"end"}" font-size="${size}" font-family="Gowun Dodum" fill="${col||"#1d1d20"}" style="paint-order:stroke;stroke:#f6f4ec;stroke-width:6px">${t}</text>`;
-  let dots="",labels="",k=0;
-  EV.forEach((e,i)=>{if(e[3]>Math.min(stage,4)||i>lim)return;const [x,y]=PJ(e[1],e[2]);const cur=e[3]===stage&&stage<5;const isNew=cur&&(upto==null||i===lim||e[4]===EV[lim]?.[4]);
-    dots+=`<g class="${isNew?"pop":""}" style="animation-delay:${(isNew?k++*0.18:0).toFixed(2)}s">${isNew?`<circle class="ring" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="9" fill="none" stroke="#c8102e" stroke-width="3"/>`:""}<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${cur?8:6}" fill="#c8102e" opacity="${cur?1:stage===5?.35:.55}"/></g>`;
-    if(cur||(e[0]==="경성"&&stage<5))labels+=T(x,y,`${e[0]} <tspan fill="#c8102e">${e[4]}</tspan>`,e[6],cur?27:24,null,e[7]||0);});
-  let bub="";
-  if(stage===5)PROV.forEach(([n,la,lo,c])=>{const [x,y]=PJ(la,lo),r=Math.sqrt(c)*2.3;bub+=`<g class="pop"><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="#c8102e" fill-opacity=".22" stroke="#c8102e" stroke-width="2"/><text x="${x.toFixed(0)}" y="${(y+7).toFixed(0)}" text-anchor="middle" font-size="25" font-family="Gowun Dodum" fill="#1d1d20" style="paint-order:stroke;stroke:#f6f4ec;stroke-width:6px">${n} ${c}</text></g>`});
-  return `<svg viewBox="0 0 600 860" preserveAspectRatio="xMidYMid meet" role="img" aria-label="3·1운동 확산 지도: ${STAGE_T[stage]}"><rect width="600" height="860" fill="#d6e2e8"/><path d="${land}" fill="#f6f4ec" stroke="#8a8f86" stroke-width="2.5" stroke-linejoin="round"/>${dots}${bub}${labels}<text x="590" y="836" text-anchor="end" font-size="32" font-weight="800" font-family="Nanum Myeongjo" fill="#1d1d20" style="paint-order:stroke;stroke:#d6e2e8;stroke-width:6px">${STAGE_T[stage]}</text></svg>`;
+  const T=(x,y,t,side,size,dy=0)=>`<text x="${(x+side*12).toFixed(0)}" y="${(y+7+dy).toFixed(0)}" text-anchor="${side>0?"start":"end"}" font-size="${size}" font-family="Gowun Dodum" fill="#1d1d20" style="paint-order:stroke;stroke:#f6f4ec;stroke-width:6px;pointer-events:none">${t}</text>`;
+  let old="",fresh="",k=0;const ev=SD();
+  for(let i=0;i<ev.length;i++){const e=ev[i];if(e[0]>cut)break;const [x,y]=PJ(e[2],e[1]);const r=Math.min(9,2.4+Math.sqrt(e[3])/14).toFixed(1);const nw=e[0]>prev&&stage<5||stage===5&&e[0]===cut;
+    const c=`<circle data-e="${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="#c8102e" fill-opacity="${nw?.85:.38}" ${e[7]?'stroke="#3b0a12" stroke-width="1.6"':'stroke="none"'} style="cursor:pointer"/>`;
+    if(nw)fresh+=k<40?`<g class="pop" style="animation-delay:${(k++*0.03).toFixed(2)}s">${c}</g>`:c;else old+=c}
+  let labels="";
+  EV.forEach(e=>{const d=dayOf(e[4]);const show=stage<5&&(e[3]===stage&&d<=cut)||(e[0]==="경성"&&stage<5);if(!show)return;const [x,y]=PJ(e[1],e[2]);
+    labels+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="10" fill="none" stroke="#1d1d20" stroke-width="2" style="pointer-events:none"/>`+T(x,y,`${e[0]} <tspan fill="#c8102e">${e[4]}</tspan>`,e[6],e[3]===stage?27:24,e[7]||0)});
+  const title=stage===2||stage===5?`${dayLabel(cut)}까지`:STAGE_T[stage];
+  return `<svg viewBox="0 0 600 860" preserveAspectRatio="xMidYMid meet" role="img" aria-label="3·1운동 확산 지도: ${title}"><rect width="600" height="860" fill="#d6e2e8"/><path d="${land}" fill="#f6f4ec" stroke="#8a8f86" stroke-width="2.5" stroke-linejoin="round"/>${old}${fresh}${labels}<text x="590" y="836" text-anchor="end" font-size="32" font-weight="800" font-family="Nanum Myeongjo" fill="#1d1d20" style="paint-order:stroke;stroke:#d6e2e8;stroke-width:6px">${title}</text></svg>`;
 }
+function bindMap(){const pic=$("pic");if(!pic)return;pic.onclick=ev=>{const t=ev.target.closest("[data-e]");if(!t)return;const e=SD()[+t.dataset.e];const mi=$("mapinfo");if(!mi)return;
+  mi.innerHTML=`<b>${esc(e[10])}</b> · 참가 ${e[4]===e[3]?e[3].toLocaleString():e[4].toLocaleString()+"~"+e[3].toLocaleString()}명${e[5]?` · 사망 ${e[6]===e[5]?e[5]:e[6]+"~"+e[5]}명`:""}${e[7]?" · 발포":""}${e[9]?" · 날짜 미상(그달 말에 표시)":""}`}}
+function showMap(stage,cut,prev){$("pic").innerHTML=TABS+mapSVG(stage,cut,prev);const c=$("mapcap");if(c)c.innerHTML=mapCap(cut??CUT[stage]);bindMap()}
 const TABS='<i class="tab a"></i><i class="tab b"></i><i class="tab c"></i><i class="tab d"></i>';
 function picHTML(sc){
-  if(sc.map)return `<figure style="margin:0"><div class="pic map" id="pic">${TABS}${mapSVG(sc.map)}</div><figcaption>만세 지도 · 단순화한 지도이며 위치는 대략입니다</figcaption></figure>`;
+  if(sc.map)return `<figure style="margin:0"><div class="pic map" id="pic">${TABS}${mapSVG(sc.map)}</div><figcaption id="mapcap">${mapCap(CUT[sc.map])}</figcaption></figure>`;
   if(sc.img)return `<figure style="margin:0"><div class="pic">${TABS}<img src="img/${sc.img}.jpg" alt="${esc(PH[sc.img].t)}"></div><figcaption>${esc(PH[sc.img].t)} · 독립기념관 소장 사진</figcaption></figure>`;
   return `<figure style="margin:0"><div class="pic" id="pic">${TABS}${backdrop(sc.bg||"hills")}</div><figcaption>장면 삽화</figcaption></figure>`;
 }
@@ -397,7 +414,7 @@ function render(){
   $("app").innerHTML=`<div class="stage"><div>${picHTML(sc)}</div><section><h2 class="place">${esc(sc.place)}</h2><p class="when">${esc(sc.when)}</p>
    <div class="diary"><div class="log" id="log">${shown.map((l,i)=>`<p class="ln ${i<shown.length-1?"old":""}">${who(l[0])}${fill(l[1])}</p>`).join("")}</div>
    <div class="ctl" id="ctl"></div></div><p class="src">${esc(sc.src||"")}</p></section></div>`;
-  const log=$("log");log.scrollTop=log.scrollHeight;
+  const log=$("log");log.scrollTop=log.scrollHeight;if(sc.map)bindMap();
   const ctl=$("ctl");
   if(S.line<lines.length-1){ctl.innerHTML=`<button class="btn" id="nx">계속 ▸</button>`;$("nx").onclick=()=>{S.line++;render()};$("nx").focus({preventScroll:true});return}
   if(sc.quiz)return quiz(sc,ctl);
@@ -474,7 +491,8 @@ const GAMES={
   let k=-1;
   const draw=()=>{
    const upto=k<0?EV.findIndex(e=>e[3]===2)-1:steps[k].at(-1);
-   $("pic").innerHTML=TABS+mapSVG(k<0?1:2,k<0?undefined:upto);
+   const cut=k<0?0:dayOf(EV[steps[k][0]][4]),pv=k<=0?0:dayOf(EV[steps[k-1][0]][4]);
+   showMap(k<0?1:2,cut,k<0?-1:pv);const ms=mapStats(cut);
    const lit=new Set(EV.filter((e,i)=>e[3]===1||(e[3]===2&&i<=upto)).map(e=>e[5]));
    const st=k>=0?steps[k]:null,dt=st?EV[st[0]][4]:"3.1";
    const firsts=st?st.filter(i=>!EV.some((e,j)=>j<i&&e[5]===EV[i][5]&&e[3]<=2)).map(i=>EV[i][5]):[];
@@ -482,17 +500,32 @@ const GAMES={
     <p class="ln" style="margin:0"><b style="color:var(--red);font-size:20px">3월 ${dt.split(".")[1]}일</b> ${st?st.map(i=>esc(EV[i][5]+" "+EV[i][0])).join(", "):"경성과 서북 지방 여덟 곳"}${firsts.length?` <span class="small">(${firsts.join("·")}의 첫 만세)</span>`:""}</p>
     ${st&&NOTE[dt]?`<p class="ln" style="margin:0">${NOTE[dt]}</p>`:""}
     <div class="chips" aria-label="만세가 울린 도">${PR.map(p=>`<span class="chip" style="${lit.has(p)?"background:var(--red);border-color:var(--red);color:#fff":""}">${p}</span>`).join("")}</div>
-    <p class="note">만세가 울린 도 <b>${lit.size}/13</b></p>
+    <p class="note">만세가 울린 도 <b>${lit.size}/13</b> · 지금까지 기록된 시위 <b>${ms.n.toLocaleString()}건</b></p>
     ${k<steps.length-1?`<button class="btn" id="stp">다음 날짜 ▸</button>`:`<button class="btn" id="nx">계속 ▸</button>`}`;
    if($("stp"))$("stp").onclick=()=>{k++;draw()};else $("nx").onclick=done;
   };
   draw();
  },
  tally(ctl,done){
-  const P=[...PROV].sort((a,b)=>b[3]-a[3]),mx=P[0][3],sum=P.reduce((a,p)=>a+p[3],0);
-  ctl.innerHTML=`<p class="note">5월 말까지 도별로 만세를 부른 횟수</p><div style="display:grid;gap:4px">${P.map(p=>`<div style="display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:15px"><span>${p[0]}</span><span style="height:14px;border-radius:3px;background:var(--red);width:${(p[3]/mx*100).toFixed(1)}%"></span><span style="text-align:right;font-variant-numeric:tabular-nums">${p[3]}</span></div>`).join("")}</div>
-   <p class="small">도별 횟수를 더하면 ${sum.toLocaleString()}회로, 자료에 적힌 전국 합계 1,744회와 2회 차이가 납니다. 두 숫자 모두 수업 자료 「3.1운동 전개 과정」의 값입니다.</p><button class="btn" id="nx">계속 ▸</button>`;
-  $("nx").onclick=done;
+  const ev=SD(),N=92,daily=Array(N).fill(0);ev.forEach(e=>{if(e[0]<N)daily[e[0]]++});const mx=Math.max(...daily);
+  let cut=91,playing=false;
+  const PN={A:"경성·경기",Z:"경성·경기",B:"충북",C:"충남",D:"전북",E:"전남",F:"경북",G:"경남",H:"강원",I:"함남",J:"함북",K:"평남",L:"평북",M:"황해"};
+  const db={};ev.forEach(e=>{const k=PN[e[8]];db[k]=(db[k]||0)+1});
+  const P=[...PROV].sort((a,b)=>b[3]-a[3]),dsum=P.reduce((a,p)=>a+p[3],0);
+  const hist=()=>`<svg viewBox="0 0 ${N*6} 90" style="width:100%;height:90px;display:block" role="img" aria-label="날짜별 시위 건수">${daily.map((v,i)=>`<rect x="${i*6}" y="${(80-v/mx*76).toFixed(1)}" width="5" height="${(v/mx*76).toFixed(1)}" fill="${i<=cut?"#c8102e":"#c9c9cc"}"/>`).join("")}<line x1="${cut*6+2.5}" y1="0" x2="${cut*6+2.5}" y2="84" stroke="#1d1d20" stroke-width="2"/><text x="0" y="90" font-size="9" fill="#666">3.1</text><text x="${31*6}" y="90" font-size="9" fill="#666">4.1</text><text x="${61*6}" y="90" font-size="9" fill="#666">5.1</text></svg>`;
+  const upd=()=>{showMap(5,cut,cut-1);const t=mapStats(cut);$("tlD").textContent=dayLabel(cut);$("tlH").innerHTML=hist();$("tlS").innerHTML=`시위 <b>${t.n.toLocaleString()}건</b> · 이날 ${daily[cut]}건 · 사망 ${t.dmn}~${t.dmx}명 · 발포 ${t.f}건`;$("tlR").value=cut};
+  ctl.innerHTML=`<p class="note">재생을 누르거나 막대를 움직여 석 달 동안 만세가 번져 간 모습을 보세요. 진한 테두리는 일제가 발포한 시위입니다.</p>
+   <p class="ln" style="margin:0"><b id="tlD" style="color:var(--red);font-size:22px"></b> <span id="tlS"></span></p>
+   <div id="tlH"></div>
+   <div style="display:flex;gap:10px;align-items:center"><button class="btn" id="tlP" style="flex:none">▶ 재생</button><input id="tlR" type="range" min="0" max="91" value="91" style="flex:1;min-height:44px" aria-label="날짜"></div>
+   <details><summary class="note" style="cursor:pointer;min-height:32px">두 자료 비교: 수업 자료와 삼일운동데이터베이스</summary>
+   <div class="cmpw"><table class="cmp" style="font-size:14px"><thead><tr><th>지역</th><th>수업 자료(만세 횟수)</th><th>삼일운동DB(시위 건수)</th></tr></thead><tbody>${P.map(p=>`<tr><td data-l="지역">${p[0]}</td><td data-l="수업 자료">${p[3]}</td><td data-l="삼일운동DB">${db[p[0]]||0}</td></tr>`).join("")}<tr><td data-l="지역"><b>합계</b></td><td data-l="수업 자료"><b>${dsum.toLocaleString()}</b> (자료의 전국 합계는 1,744)</td><td data-l="삼일운동DB"><b>${ev.length.toLocaleString()}</b></td></tr></tbody></table></div>
+   <p class="small">수업 자료는 '만세를 부른 횟수', 데이터베이스는 여러 사료를 맞춰 정리한 '시위 사건' 단위로 세어 숫자가 다릅니다. 같은 역사도 무엇을 어떻게 세느냐에 따라 숫자가 달라집니다. 데이터베이스 집계는 1919년 3~5월 국내의 '시위' 유형만 센 것입니다.</p></details>
+   <button class="btn" id="nx">계속 ▸</button>`;
+  $("tlR").oninput=e=>{cut=+e.target.value;playing=false;clearInterval(timer);$("tlP").textContent="▶ 재생";upd()};
+  $("tlP").onclick=()=>{if(playing){playing=false;clearInterval(timer);$("tlP").textContent="▶ 재생";return}playing=true;$("tlP").textContent="❚❚ 멈춤";if(cut>=91)cut=0;upd();timer=setInterval(()=>{cut++;upd();if(cut>=91){clearInterval(timer);playing=false;$("tlP").textContent="▶ 다시 재생"}},matchMedia("(prefers-reduced-motion: reduce)").matches?40:120)};
+  $("nx").onclick=()=>{clearInterval(timer);done()};
+  upd();
  },
  route(ctl,done){
   const R=[["목천",7.4,"내가 사는 마을"],["진천",16.4,"동북쪽 고을"],["연기",17.3,"남쪽 고을(조치원 부근)"],["청주",21.3,"동남쪽 큰 고을"],["안성",28.0,"북쪽 고을"]];
@@ -543,7 +576,7 @@ function titleScreen(){
    <p class="lead">1919년 1월부터 1920년 가을까지, 당신은 유관순이 섰던 아홉 번의 갈림길에 똑같이 서게 됩니다. 먼저 스스로 선택하고, 그다음 그때 유관순이 무엇을 택했고 무엇을 걸었는지 확인하세요.</p>
    <label class="f" for="nm">나의 이름</label><input type="text" id="nm" maxlength="8" value="${esc(S.name)}">
    <div class="ctl" style="grid-template-columns:repeat(auto-fit,minmax(10em,max-content))"><button class="btn" id="start">1919년 1월로 ▸</button>${localSaved()?`<button class="btn ghost" id="cont">이어 하기</button>`:""}</div>
-   <p class="small" style="margin-top:14px">나는 가상의 인물이며, 유관순·조인원·유중권 등은 실존 인물입니다. 실존 인물의 행적은 사료를 바탕으로 했고, 나의 경험과 대사는 창작입니다. 사진: 독립기념관 소장 자료(수업 자료집).</p>
+   <p class="small" style="margin-top:14px">나는 가상의 인물이며, 유관순·조인원·유중권 등은 실존 인물입니다. 실존 인물의 행적은 사료를 바탕으로 했고, 나의 경험과 대사는 창작입니다. 사진: 독립기념관 소장 자료(수업 자료집). 만세 지도: 국사편찬위원회 삼일운동데이터베이스.</p>
   </section></div>`;
   $("start").onclick=()=>{const nm=$("nm").value.trim()||"이정희";S=fresh();S.name=nm;go("s0")};
   if($("cont"))$("cont").onclick=()=>{S=Object.assign(fresh(),localSaved());render()};
