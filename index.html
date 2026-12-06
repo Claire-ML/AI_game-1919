@@ -165,6 +165,36 @@ h3.sec{font:800 24px/1.25 "Nanum Myeongjo",serif;margin:26px 0 6px}
 @keyframes rg{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
 @media(prefers-reduced-motion:reduce){.pop,.ring{animation:none}}
 input[type=range]{accent-color:#c8102e}
+.ai{max-width:1100px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 18px}
+.steps span{font-size:14px;border:1.5px solid var(--line);border-radius:20px;padding:4px 12px;color:var(--mute)}
+.steps span.on{border-color:var(--red);color:var(--red);font-weight:700}
+.steps span.done{border-color:var(--ink);color:var(--ink)}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.pc{border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:6px;background:var(--bg)}
+.pc h4{margin:0;font:800 17px/1.3 "Nanum Myeongjo",serif}
+.pc dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 10px;margin:0;font-size:14px}
+.pc dt{color:var(--mute)}.pc dd{margin:0;font-variant-numeric:tabular-nums}
+.pc .gb{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pc .gb button{min-height:42px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-size:15px}
+.pc .gb button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.pc.hit{border-color:var(--blue);border-width:2px}.pc.miss{border-color:var(--red);border-width:2px}
+.pc .res2{font-size:14px;display:grid;gap:2px}
+.panel{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--panel)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.tree{font-size:15px;line-height:1.5}
+.tree ul{list-style:none;margin:4px 0 4px 10px;padding-left:14px;border-left:2px solid var(--line)}
+.tree .q{font-weight:700}
+.tree .lf{display:inline-block;border-radius:6px;padding:1px 8px;font-size:14px}
+.tree .lf.f{background:color-mix(in srgb,var(--red) 18%,transparent);color:var(--red)}
+.tree .lf.n{background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue)}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px;margin:3px 0}
+.bar i{display:block;height:12px;border-radius:3px;background:var(--red)}
+.big{font:800 34px/1.1 "Nanum Myeongjo",serif}
+textarea{width:100%;min-height:84px;font:16px/1.5 "Gowun Dodum",sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.chips label{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:20px;padding:6px 12px;min-height:40px;font-size:15px;cursor:pointer}
+.chips input{width:18px;height:18px}
 </style>
 </head>
 <body>
@@ -194,7 +224,7 @@ const ORDER=["p03","p05","p04","p02","p01","p06","p00","p07"];
 const MOS=["m1","m2","m3","m4","m5","m6","m7","m8","m9"];
 const LV=["위험을 피함","일부 감수","모두 감수"];
 let S,timer=null;
-const fresh=()=>({scene:"title",line:0,name:"이정희",mom:{},pre:{},cards:[],quiz:0,qn:0,end:"",picked:{},match:null});
+const fresh=()=>({ai:null,scene:"title",line:0,name:"이정희",mom:{},pre:{},cards:[],quiz:0,qn:0,end:"",picked:{},match:null});
 
 /* 결단의 순간: 유관순이 실제로 선택했던 갈림길. o=[선택지, 위험도0~2, 결과], yu=그때 유관순의 선택 */
 const SC={
@@ -408,6 +438,7 @@ function render(){
   if(S.scene==="title")return titleScreen();
   if(S.scene==="match")return matchScreen();
   if(S.scene==="result")return resultScreen();
+  if(S.scene==="ai")return aiScreen();
   if(S.scene==="award")return awardScreen();
   if(S.scene==="hall")return hallScreen();
   const sc=SC[S.scene];unlock(sc.img);
@@ -601,7 +632,7 @@ function matchScreen(){
    <div class="ctl" style="max-width:420px"><button class="btn" id="chk">확인하기</button></div>`;
   ORDER.forEach((p,i)=>$("sl"+i).onchange=e=>{S.picked[i]=e.target.value;save()});
   $("chk").onclick=()=>{let n=0;ORDER.forEach((p,i)=>{const ok=S.picked[i]===p;if(ok)n++;$("cd"+i).className="card "+(ok?"right":"miss");$("ex"+i).innerHTML=`<b class="${ok?"ok":"bad"}">${ok?"정답":"정답: "+esc(PH[p].t)}</b> ${esc(PH[p].c)}`});
-   S.match=n;save();$("chk").textContent=`${n}/8 맞힘 · 결과 보기 ▸`;$("chk").onclick=()=>go("result")};
+   S.match=n;save();$("chk").textContent=`${n}/8 맞힘 · 열 번째 결단으로 ▸`;$("chk").onclick=()=>go("ai")};
 }
 function resultScreen(){
   const ms=moList(),full=MOS.filter(id=>S.mom[id]===2).length,low=MOS.filter(id=>S.mom[id]===0).length;
@@ -611,10 +642,11 @@ function resultScreen(){
    ${ms.map((s,i)=>{const m=s.mo,l=S.mom[m.id],o=l!=null?m.o.find(x=>x[1]===l):null;return `<tr><td data-l="결단의 순간"><b>${i+1}. ${esc(m.t)}</b><br><span class="small">${esc(s.when)}</span></td><td data-l="나의 선택">${o?esc(o[0])+` <span class="lv">${dots(l)}</span>`:"-"}</td><td data-l="그때 유관순은">${esc(m.ys)} <span class="lv">${dots(2)}</span></td><td data-l="유관순이 걸었던 것" class="n">${esc(m.cost)}</td></tr>`}).join("")}
    </tbody></table></div>
    <p class="letter">유관순은 아홉 번의 갈림길에서 모두 가장 큰 위험을 감수하는 쪽을 택했다. 그 대가로 학업과 부모와 자유를 잃었고, 끝내 열여덟 살에 목숨을 잃었다. 같은 갈림길에서 내가 망설였던 만큼이 그 선택의 무게다.</p>
+   ${S.ai&&S.ai.score?`<h3 style="font:800 22px 'Nanum Myeongjo',serif;margin:20px 0 6px">열 번째 결단: 사람과 AI</h3><div class="res"><div>나의 예측<b>${S.ai.score.me}/10</b></div><div>AI의 예측<b>${S.ai.score.ai}/10</b></div><div>AI 교차검증<b>${S.ai.score.acc}%</b></div></div><p class="small">AI 설정: 깊이 ${S.ai.score.depth}, 사용한 정보 ${esc(S.ai.score.feats.join("·"))}. 나의 기준: ${esc(S.ai.txt||S.ai.crit.join(", ")||"-")}</p>${Object.values(S.ai.refl||{}).some(v=>v&&v.trim())?`<div class="panel"><b>나의 성찰</b>${Object.entries(S.ai.refl).filter(([k,v])=>v&&v.trim()).map(([k,v])=>`<p style="margin:6px 0">${esc(v)}</p>`).join("")}</div>`:""}`:`<p class="small"><button class="btn ghost" id="toAI">열 번째 결단(AI와 비교하기) 해 보기</button></p>`}
    <h3 style="font:800 22px 'Nanum Myeongjo',serif;margin:20px 0 6px">생각해 볼 질문</h3>
    <ol><li>아홉 번의 갈림길 가운데 내가 가장 오래 망설인 순간은 언제였나? 그때 무엇을 잃을까 가장 두려웠나?</li><li>유관순이 날짜도 정해지지 않은 2월에 먼저 결사대를 맺은 것과, 4월 1일 맨 앞줄에 선 것은 어떻게 이어져 있을까?</li><li>상고하지 않은 선택은 다른 선택들과 어떤 점에서 다른 종류의 용기였을까?</li><li>열일곱 살의 나라면 지킬 수 있는 신념은 무엇이고, 그 대가는 어디까지 감당할 수 있을까?</li></ol>
    <div class="ctl" style="max-width:520px;grid-template-columns:repeat(auto-fit,minmax(12em,1fr))"><button class="btn" id="toAward2">훈장 수여식으로 ▸</button><button class="btn ghost" id="again">처음부터 다시</button></div>`;
-  $("again").onclick=()=>{S=fresh();render()};$("toAward2").onclick=()=>go("award");
+  $("again").onclick=()=>{S=fresh();render()};$("toAward2").onclick=()=>go("award");if($("toAI"))$("toAI").onclick=()=>go("ai");
 }
 
 /* ===== 훈장 수여식 & 독립운동가 훈장 ===== */
@@ -688,6 +720,103 @@ function hallScreen(){
    <div class="ctl" style="max-width:520px;grid-template-columns:repeat(auto-fit,minmax(12em,1fr))"><button class="btn ghost" id="toAward">나의 훈장으로</button><button class="btn" id="again2">처음부터 다시</button></div>`;
   document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{hallTag=b.dataset.t;hallScreen()});
   $("toAward").onclick=()=>go("award");$("again2").onclick=()=>{S=fresh();render()};
+}
+
+/* ===== 열 번째 결단: 사람의 예측 vs AI(결정트리) ===== */
+const CARDS=[["아우내 장터","4월 1일 충남 천안 갈전면 시위"],["천안 읍내 장터","3월 29일 충남 천안 시위"],["목천","3월 14일 충남 천안 목천면 시위"],["천안 입장","3월 28일 충남 천안 입장면 시위"],["평양 시내","3월 1일 평남 평양 시내 연합 시위"],["의주 읍내","3월 27일 평북 의주군 의주면 시위"],["양양 읍내","4월 4일 강원 양양 시위"],["수원 장안·우정","4월 3일 경기 수원군 장안면과 우정면"],["서산 대호지","4월 8일 충남 서산 대호지면 시위"],["밀양 장터","3월 13일 경남 밀양군 밀양면 밀양시장 시위"]];
+const FN=["참가 인원","날짜","헌병·경찰까지 거리"],FU=[v=>`${Math.round(v).toLocaleString()}명`,v=>dayLabel(Math.round(v)),v=>`${v.toFixed(1)}km`];
+let AIX=null;
+function aiData(){if(AIX)return AIX;const ev=SD(),posts=((window.REPRESS&&REPRESS.items)||[]).filter(i=>i[0]==="h"||i[0]==="p");
+  const rows=ev.map((e,i)=>{let m=1e9;for(const q of posts){const dy=(q[3]-e[2])*111,dx=(q[4]-e[1])*111*Math.cos(e[2]*Math.PI/180),d=dx*dx+dy*dy;if(d<m)m=d}return {i,x:[e[3],e[0],Math.sqrt(m)],y:e[7],zero:e[3]===0,unk:e[9]===1,loc:(e[11]||0)>0}});
+  const card=CARDS.map(c=>rows.find(r=>ev[r.i][10].startsWith(c[1])));AIX={rows,card};return AIX}
+function gini(w1,w){if(!w)return 0;const p=w1/w;return 2*p*(1-p)}
+function grow(R,feats,depth,minLeaf,wt){let w=0,w1=0;for(const r of R){const k=wt[r.y];w+=k;if(r.y)w1+=k}
+  const leaf={leaf:1,p:w?w1/w:0,n:R.length,w};if(depth===0||R.length<2*minLeaf||w1===0||w1===w)return leaf;
+  let best=null;const base=gini(w1,w)*w;
+  for(const f of feats){const vs=[...new Set(R.map(r=>r.x[f]))].sort((a,b)=>a-b);if(vs.length<2)continue;const step=Math.max(1,Math.floor(vs.length/40));
+    for(let j=step;j<vs.length;j+=step){const t=(vs[j-1]+vs[j])/2;let lw=0,lw1=0,ln=0;for(const r of R)if(r.x[f]<=t){ln++;const k=wt[r.y];lw+=k;if(r.y)lw1+=k}
+      if(ln<minLeaf||R.length-ln<minLeaf)continue;const g=gini(lw1,lw)*lw+gini(w1-lw1,w-lw)*(w-lw);if(!best||g<best.g)best={g,f,t}}}
+  if(!best||base-best.g<1e-9)return leaf;
+  const L=R.filter(r=>r.x[best.f]<=best.t),Rr=R.filter(r=>r.x[best.f]>best.t);
+  return {f:best.f,t:best.t,gain:base-best.g,n:R.length,p:leaf.p,l:grow(L,feats,depth-1,minLeaf,wt),r:grow(Rr,feats,depth-1,minLeaf,wt)}}
+const pred=(n,x)=>n.leaf?(n.p>=.5?1:0):pred(x[n.f]<=n.t?n.l:n.r,x);
+function imp(n,acc){if(n.leaf)return acc;acc[n.f]+=n.gain;imp(n.l,acc);imp(n.r,acc);return acc}
+function prune(n){if(n.leaf)return n;n.l=prune(n.l);n.r=prune(n.r);if(n.l.leaf&&n.r.leaf&&(n.l.p>=.5)===(n.r.p>=.5))return {leaf:1,p:n.p,n:n.n};return n}
+function fitTree(R,feats,depth){const n1=R.filter(r=>r.y).length,n0=R.length-n1;const wt={0:R.length/(2*Math.max(1,n0)),1:R.length/(2*Math.max(1,n1))};return prune(grow(R,feats,depth,15,wt))}
+function balAcc(T,R){let tp=0,p=0,tn=0,n=0;for(const r of R){const y=pred(T,r.x);if(r.y){p++;if(y)tp++}else{n++;if(!y)tn++}}return ((p?tp/p:0)+(n?tn/n:0))/2}
+function cv(R,feats,depth){let s=42;const rnd=()=>(s=s*16807%2147483647)/2147483647;const idx=R.map((r,i)=>[rnd(),i]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]);
+  const pos=idx.filter(i=>R[i].y),neg=idx.filter(i=>!R[i].y),fold=Array(R.length);pos.forEach((i,k)=>fold[i]=k%5);neg.forEach((i,k)=>fold[i]=k%5);
+  let tot=0;for(let k=0;k<5;k++){const tr=R.filter((r,i)=>fold[i]!==k),te=R.filter((r,i)=>fold[i]===k);tot+=balAcc(fitTree(tr,feats,depth),te)}return tot/5}
+function treeHTML(n){if(n.leaf)return `<span class="lf ${n.p>=.5?"f":"n"}">${n.p>=.5?"발포 쪽":"발포 없음 쪽"}</span> <span class="small">(${n.n}건)</span>`;
+  return `<span class="q">${[`참가 인원이 ${FU[0](n.t)} 이하인가?`,`날짜가 ${FU[1](Math.floor(n.t))} 또는 그 전인가?`,`헌병·경찰 기관까지 ${FU[2](n.t)} 이내인가?`][n.f]}</span><ul><li>예 → ${treeHTML(n.l)}</li><li>아니오 → ${treeHTML(n.r)}</li></ul>`}
+function aiScreen(){
+  const A=S.ai=S.ai||{step:0,guess:{},crit:[],txt:"",feats:[0,1,2],depth:3,pre:{zero:false,unk:false,loc:false},refl:{}};
+  const D=aiData(),ev=SD();
+  const STEPS=["1. 나의 예측","2. AI 학습","3. 비교","4. 성찰"];
+  const head=`<div class="ai"><h2 class="place">열 번째 결단: 이 만세에 총성이 울렸을까?</h2><p class="when">이야기를 마치고, 이제 오늘의 탐구자로</p>
+   <p class="lead">국사편찬위원회 삼일운동데이터베이스에는 시위마다 일제가 발포했는지가 기록되어 있습니다. 국내 시위 ${ev.length.toLocaleString()}건 가운데 ${ev.filter(e=>e[7]).length}건입니다. 먼저 내가 예측하고, 같은 문제를 AI(결정트리)에게 학습시킨 뒤, 둘을 비교합니다.</p>
+   <div class="steps">${STEPS.map((t,i)=>`<span class="${i===A.step?"on":i<A.step?"done":""}">${t}</span>`).join("")}</div>`;
+  const cardInfo=(k)=>{const r=D.card[k],e=ev[r.i];return `<dl><dt>날짜</dt><dd>${dayLabel(e[0])}</dd><dt>참가 인원</dt><dd>${e[4]===e[3]?e[3].toLocaleString():e[4].toLocaleString()+"~"+e[3].toLocaleString()}명</dd><dt>헌병·경찰까지</dt><dd>${r.x[2].toFixed(1)}km</dd></dl>`};
+  if(A.step===0){
+    const done=CARDS.every((c,k)=>A.guess[k]!=null);
+    $("app").innerHTML=head+`<p class="note">시위 카드 10장을 보고 일제가 발포했을지 예측하세요. 카드의 정보는 AI가 받게 될 정보와 같습니다.</p>
+     <div class="pcards">${CARDS.map((c,k)=>`<div class="pc"><h4>${k+1}. ${c[0]}</h4>${cardInfo(k)}<div class="gb"><button data-g="${k}:1" aria-pressed="${A.guess[k]===1}">발포했다</button><button data-g="${k}:0" aria-pressed="${A.guess[k]===0}">발포 없었다</button></div></div>`).join("")}</div>
+     <div class="panel" style="margin-top:14px"><b>나는 무엇을 보고 판단했나요?</b><div class="chips" style="margin:8px 0">${["참가 인원","날짜","헌병·경찰까지 거리","지역","이야기에서 알게 된 사실"].map(t=>`<label><input type="checkbox" data-c="${t}" ${A.crit.includes(t)?"checked":""}>${t}</label>`).join("")}</div>
+      <label class="f" for="crit">나의 판단 기준을 한두 문장으로 적어 보세요.</label><textarea id="crit" placeholder="예: 사람이 많이 모일수록 일제가 더 겁을 먹고 총을 쐈을 것이다.">${esc(A.txt)}</textarea></div>
+     <div class="ctl" style="max-width:420px"><button class="btn" id="nx" ${done?"":"disabled"}>${done?"AI에게 같은 문제 내기 ▸":`${CARDS.filter((c,k)=>A.guess[k]!=null).length}/10 예측함`}</button></div></div>`;
+    document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.g.split(":").map(Number);A.guess[k]=v;A.txt=$("crit").value;save();aiScreen()});
+    document.querySelectorAll("[data-c]").forEach(c=>c.onchange=()=>{const t=c.dataset.c;A.crit=c.checked?[...A.crit,t]:A.crit.filter(x=>x!==t);save()});
+    $("crit").oninput=e=>{A.txt=e.target.value;save()};
+    if(done)$("nx").onclick=()=>{A.step=1;save();aiScreen();window.scrollTo({top:0})};
+    return;
+  }
+  const cardSet=new Set(D.card.map(r=>r.i));
+  const train=D.rows.filter(r=>!cardSet.has(r.i)&&!(A.pre.zero&&r.zero)&&!(A.pre.unk&&r.unk)&&!(A.pre.loc&&r.loc));
+  const feats=A.feats.length?A.feats:[0];
+  const T=fitTree(train,feats,A.depth),acc=cv(train,feats,A.depth),im=imp(T,[0,0,0]),isum=im.reduce((a,b)=>a+b,0)||1;
+  const aiP=D.card.map(r=>pred(T,r.x)),truth=D.card.map(r=>r.y);
+  const meOK=CARDS.filter((c,k)=>A.guess[k]===truth[k]).length,aiOK=aiP.filter((v,k)=>v===truth[k]).length;
+  A.score={me:meOK,ai:aiOK,acc:Math.round(acc*100),depth:A.depth,feats:feats.map(f=>FN[f]),imp:im.map(v=>Math.round(v/isum*100)/100)};
+  if(A.step===1){
+    $("app").innerHTML=head+`<div class="two"><div class="panel"><b>AI에게 줄 데이터 고르기</b>
+      <div class="chips" style="margin:8px 0">${FN.map((t,f)=>`<label><input type="checkbox" data-f="${f}" ${A.feats.includes(f)?"checked":""}>${t}</label>`).join("")}</div>
+      <label class="f" for="dep">질문의 깊이(결정트리 깊이): <b>${A.depth}</b></label><input type="range" id="dep" min="1" max="3" value="${A.depth}" style="width:100%;min-height:40px">
+      <b style="display:block;margin-top:10px">데이터 가공 방식 바꾸기</b>
+      <label class="chk"><input type="checkbox" data-p="zero" ${A.pre.zero?"checked":""}> 참가 인원 기록이 없는(0명) 사건 51건 빼기</label>
+      <label class="chk"><input type="checkbox" data-p="unk" ${A.pre.unk?"checked":""}> 날짜를 몰라 그달 말일로 옮긴 사건 17건 빼기</label>
+      <label class="chk"><input type="checkbox" data-p="loc" ${A.pre.loc?"checked":""}> 위치를 면·군 평균으로 대신한 사건 83건 빼기</label>
+      <p class="small">학습에 쓴 사건 ${train.length.toLocaleString()}건(발포 ${train.filter(r=>r.y).length}건). 카드 10장은 학습에서 빼 두고 시험 문제로만 씁니다. 발포 사건이 적어서, 두 경우를 똑같이 중요하게 다루도록 가중치를 주었습니다.</p></div>
+     <div class="panel"><b>AI가 만든 판단 규칙</b><div class="tree" style="margin-top:6px">${treeHTML(T)}</div>
+      <p style="margin:12px 0 4px"><span class="big">${Math.round(acc*100)}%</span> 균형 정확도</p><p class="small" style="margin:0">학습 데이터를 다섯 묶음으로 나눠, 한 묶음씩 빼고 학습한 뒤 뺀 묶음을 맞혀 본 평균입니다(5겹 교차검증). 발포를 맞힌 비율과 발포 없음을 맞힌 비율의 평균이라, 전부 '발포 없음'이라고 찍으면 50%가 됩니다.</p>
+      <b style="display:block;margin-top:10px">AI가 기댄 정도</b>${FN.map((t,f)=>`<div class="bar"><span>${t}</span><span><i style="width:${(im[f]/isum*100).toFixed(0)}%"></i></span><span>${Math.round(im[f]/isum*100)}%</span></div>`).join("")}</div></div>
+     <div class="ctl" style="max-width:520px;grid-template-columns:repeat(auto-fit,minmax(12em,1fr))"><button class="btn ghost" id="bk">◂ 예측 고치기</button><button class="btn" id="nx">카드 10장으로 비교하기 ▸</button></div></div>`;
+    document.querySelectorAll("[data-f]").forEach(c=>c.onchange=()=>{const f=+c.dataset.f;A.feats=c.checked?[...A.feats,f].sort():A.feats.filter(x=>x!==f);save();aiScreen()});
+    document.querySelectorAll("[data-p]").forEach(c=>c.onchange=()=>{A.pre[c.dataset.p]=c.checked;save();aiScreen()});
+    $("dep").onchange=e=>{A.depth=+e.target.value;save();aiScreen()};
+    $("bk").onclick=()=>{A.step=0;save();aiScreen()};$("nx").onclick=()=>{A.step=2;save();aiScreen();window.scrollTo({top:0})};
+    return;
+  }
+  if(A.step===2){
+    const wrong=D.card.map((r,k)=>k).filter(k=>aiP[k]!==truth[k]);
+    $("app").innerHTML=head+`<div class="res" style="max-width:640px"><div>나의 정답<b>${meOK}/10</b></div><div>AI의 정답<b>${aiOK}/10</b></div><div>AI 교차검증<b>${Math.round(acc*100)}%</b></div></div>
+     <div class="pcards">${CARDS.map((c,k)=>{const r=D.card[k],e=ev[r.i];return `<div class="pc ${A.guess[k]===truth[k]?"hit":"miss"}"><h4>${k+1}. ${c[0]}</h4><span class="small">${esc(e[10])}</span>${cardInfo(k)}
+      <div class="res2"><span>실제 기록: <b style="color:${truth[k]?"var(--red)":"var(--blue)"}">${truth[k]?"발포":"발포 없음"}</b>${e[5]?` · 사망 ${e[6]===e[5]?e[5]:e[6]+"~"+e[5]}명`:""}</span><span>나: ${A.guess[k]?"발포":"발포 없음"} ${A.guess[k]===truth[k]?"○":"×"}</span><span>AI: ${aiP[k]?"발포":"발포 없음"} ${aiP[k]===truth[k]?"○":"×"}</span></div></div>`}).join("")}</div>
+     <div class="two" style="margin-top:16px"><div class="panel"><b>나의 기준</b><p style="margin:6px 0">${A.crit.length?esc(A.crit.join(", ")):"(고르지 않음)"}</p><p style="margin:0">${A.txt?esc(A.txt):"(적지 않음)"}</p></div>
+      <div class="panel"><b>AI의 기준</b><p style="margin:6px 0">${feats.map(f=>`${FN[f]} ${Math.round(im[f]/isum*100)}%`).join(" · ")}</p><p style="margin:0" class="small">AI가 틀린 카드: ${wrong.length?wrong.map(k=>CARDS[k][0]).join(", "):"없음"}</p></div></div>
+     <div class="yu" style="margin-top:14px"><b>같은 천안, 같은 3,000명</b>아우내 장터(4월 1일)와 천안 읍내 장터(3월 29일)는 둘 다 약 3,000명이 모였고, 둘 다 헌병 기관이 1km도 안 되는 곳에 있었습니다. 그런데 아우내에서는 총성이 울려 18명(다른 기록 19명)이 숨졌고, 천안 읍내에서는 발포 기록이 없습니다. 숫자만 보는 AI는 이 차이를 설명하지 못합니다.<small>데이터베이스의 아우내 기록 설명에 따르면, 당시 군경 보고에는 참가자 600명으로 적힌 문서도 많고, 사망자도 문서에 따라 13·14·18명으로 다릅니다.</small></div>
+     <div class="ctl" style="max-width:520px;grid-template-columns:repeat(auto-fit,minmax(12em,1fr))"><button class="btn ghost" id="bk">◂ AI 다시 학습시키기</button><button class="btn" id="nx">성찰하기 ▸</button></div></div>`;
+    $("bk").onclick=()=>{A.step=1;save();aiScreen()};$("nx").onclick=()=>{A.step=3;save();aiScreen();window.scrollTo({top:0})};
+    return;
+  }
+  const Q=[["cause","상관과 인과","AI는 '참가 인원이 많을수록 발포가 많았다'는 규칙을 찾았습니다. 그렇다면 사람이 많아서 총을 쏜 것일까요, 아니면 큰 시위일수록 기록이 더 잘 남은 것일까요? 둘을 어떻게 구별할 수 있을까요?"],
+   ["bias","누가 기록했나","이 데이터의 상당수는 일제의 군경 보고서와 판결문에서 왔습니다. 기록한 사람의 입장 때문에 빠지거나 줄어든 것은 무엇일까요?"],
+   ["prep","가공된 데이터","날짜를 모르는 사건을 말일로 옮기고, 위치를 평균으로 대신하고, 국외 시위 113건을 뺐습니다. 가공 방식을 바꿨을 때 AI의 정확도와 규칙은 어떻게 달라졌나요? 'AI는 가공된 데이터만큼만 안다'는 말을 어떻게 생각하나요?"],
+   ["human","역사가의 몫","아우내 장터와 천안 읍내 장터의 차이를 AI 대신 설명해 보세요. 이야기 속 사실이나 다른 사료에서 어떤 단서를 찾을 수 있을까요?"]];
+  $("app").innerHTML=head+`<div class="res" style="max-width:640px"><div>나의 정답<b>${meOK}/10</b></div><div>AI의 정답<b>${aiOK}/10</b></div><div>AI 교차검증<b>${Math.round(acc*100)}%</b></div></div>
+   ${Q.map(([k,t,q])=>`<div class="panel" style="margin-bottom:10px"><b>${t}</b><p style="margin:6px 0">${q}</p><textarea data-r="${k}" aria-label="${t}">${esc(A.refl[k]||"")}</textarea></div>`).join("")}
+   <div class="ctl" style="max-width:520px;grid-template-columns:repeat(auto-fit,minmax(12em,1fr))"><button class="btn ghost" id="bk">◂ 비교로 돌아가기</button><button class="btn" id="nx">결과 보기 ▸</button></div></div>`;
+  document.querySelectorAll("[data-r]").forEach(t=>t.oninput=()=>{A.refl[t.dataset.r]=t.value;save()});
+  $("bk").onclick=()=>{A.step=2;save();aiScreen()};$("nx").onclick=()=>go("result");
 }
 
 function openAlbum(){

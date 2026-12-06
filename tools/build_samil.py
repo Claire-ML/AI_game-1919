@@ -24,10 +24,10 @@ for _,r in m.iterrows():
     fired=1 if isinstance(r['탄압유형'],str) and '발포' in r['탄압유형'] else 0
     prov='Z' if code.startswith('Z') else code[0]
     nm=re.sub(r'\s+',' ',str(r['사건명'])).strip()
-    recs.append([dd,round(float(x),3),round(float(y),3),int(r['참가자수_최대']),int(r['참가자수_최소']),int(r['사망자수_합계_최대']),int(r['사망자수_합계_최소']),fired,prov,unk,nm])
+    recs.append([dd,round(float(x),3),round(float(y),3),int(r["참가자수_최대"]),int(r["참가자수_최소"]),int(r["사망자수_합계_최대"]),int(r["사망자수_합계_최소"]),fired,prov,unk,nm,q])
 recs.sort(key=lambda a:a[0])
 meta={"source":"국사편찬위원회 삼일운동데이터베이스 사건정보·세부장소·사건-세부장소 연결정보(2026-04-10 제공)","n":len(recs),"abroad":abroad,"nocoord":nocoord,
- "fields":["day(0=3.1,31=4.1,61=5.1)","lon","lat","pmax","pmin","dmax","dmin","fired","prov","dayUnknown","name"]}
+ "fields":["day(0=3.1,31=4.1,61=5.1)","lon","lat","pmax","pmin","dmax","dmin","fired","prov","dayUnknown","name","locQuality(0=세부장소,1=면평균,2=군평균)"]}
 open(OUT,'w',encoding='utf-8').write("/* "+meta["source"]+" · 출처를 명시해야 하는 자료입니다 */\nwindow.SAMIL="+json.dumps({"meta":meta,"ev":recs},ensure_ascii=False,separators=(',',':'))+";\n")
 import collections
 print(meta['n'],'domestic; abroad',abroad,'nocoord',nocoord)
