@@ -13,23 +13,25 @@
    COLOUR white paper / ink black; taegukgi red and blue as the only accents; night = ink ground
    TYPE   Nanum Myeongjo (old print) + Gowun Dodum
    LAYOUT timeline strip on top; stage = picture | diary; phone: title, picture, diary, choices */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#17171a,#ecebe7);--mute:light-dark(#5d5d63,#a4a4aa);--line:light-dark(#d9d9dc,#33353a);--panel:light-dark(#f3f3f4,#1b1c20);--red:light-dark(#c8102e,#ff5a6e);--brown:light-dark(#5E2A24,#d4a593);--blue:light-dark(#1f4fa8,#7da2ff);--mount:light-dark(#22242a,#08090b)}
+:root{color-scheme:light dark;--bg:light-dark(#f8f0dc,#261d16);--ink:light-dark(#2a1c14,#efe4d0);--mute:light-dark(#6f5d4b,#b9a68e);--line:light-dark(#cdb894,#4a3a2c);--panel:light-dark(#efe2c4,#2e231a);--red:light-dark(#c8102e,#ff5a6e);--paper:light-dark(#e6d2a6,#1c1510);--glow:light-dark(rgba(255,246,222,.55),rgba(212,165,147,.05));--vig:light-dark(rgba(74,46,22,.32),rgba(0,0,0,.45));--brown:light-dark(#5E2A24,#d4a593);--blue:light-dark(#1f4fa8,#7da2ff);--mount:light-dark(#2e2018,#0e0a07)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body{background-blend-mode:normal,normal,soft-light,normal}}
+:root[data-theme=dark] body{background-blend-mode:normal,normal,soft-light,normal}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+body{background-color:var(--paper);background-image:radial-gradient(ellipse at 50% 40%,var(--glow),transparent 65%),radial-gradient(ellipse at 50% 50%,transparent 58%,var(--vig) 100%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='1200'><filter id='a'><feTurbulence type='fractalNoise' baseFrequency='.005' numOctaves='4' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42 0 0 0 0 .29 0 0 0 0 .13 0 0 0 .55 -.18'/></filter><rect width='100%25' height='100%25' filter='url(%23a)'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .09 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>");background-attachment:fixed;background-size:cover,cover,cover,240px 240px;background-repeat:no-repeat,no-repeat,no-repeat,repeat;color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
 @media(max-width:600px){.top{padding-block:10px}.top h1{font-size:19px}.meters{gap:8px 10px}.m{font-size:13px;gap:4px}.pips i{width:6px;height:6px}.albumBtn{padding:6px 10px;min-height:36px;font-size:13px}.pic{height:clamp(220px,40vh,360px);padding:12px}}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.top{background:#16181d;color:#f1f0ec;padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.top{background:#2b1d15;color:#f1f0ec;padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
 .top h1{font:800 22px/1.1 "Nanum Myeongjo",serif;margin:0;letter-spacing:-.02em}
 .top h1 span{color:#d4a593}
 .meters{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .m{display:flex;align-items:center;gap:6px;font-size:14px}
-.pips{display:flex;gap:2px}.pips i{width:9px;height:9px;border-radius:50%;background:#3a3d45}.pips i.on{background:#f1f0ec}
+.pips{display:flex;gap:2px}.pips i{width:9px;height:9px;border-radius:50%;background:#4a3a2c}.pips i.on{background:#f1f0ec}
 .m.c .pips i.on{background:#ff8a98}.m.s .pips i.on{background:#9db8ff}
-.albumBtn{background:transparent;border:1px solid #5a5e68;border-radius:8px;padding:8px 12px;min-height:40px;color:#f1f0ec;font-size:14px}
-.tl{display:flex;overflow-x:auto;border-bottom:1px solid var(--line);padding:0 max(4vw,16px);gap:0;scrollbar-width:thin}
+.albumBtn{background:transparent;border:1px solid #7a6250;border-radius:8px;padding:8px 12px;min-height:40px;color:#f1f0ec;font-size:14px}
+.tl{background:color-mix(in srgb,var(--bg) 55%,transparent);display:flex;overflow-x:auto;border-bottom:1px solid var(--line);padding:0 max(4vw,16px);gap:0;scrollbar-width:thin}
 .tl div{flex:none;padding:10px 12px 8px;font-size:13px;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
 .tl div b{display:block;font:800 15px/1.2 "Nanum Myeongjo",serif;color:var(--mute)}
 .tl div.past b{color:var(--ink)}
@@ -40,7 +42,7 @@ main{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,16px) 4
 .pic{position:relative;background:var(--mount);border-radius:4px;padding:18px;height:clamp(260px,52vh,520px);display:flex;align-items:center;justify-content:center}
 .pic img{max-width:100%;max-height:100%;object-fit:contain;display:block;box-shadow:0 2px 0 rgba(0,0,0,.4)}
 .pic svg{width:100%;height:100%;display:block;border-radius:2px}
-.pic .tab{position:absolute;width:26px;height:26px;background:#3a3d45}
+.pic .tab{position:absolute;width:26px;height:26px;background:#5a4636}
 .tab.a{left:10px;top:10px;clip-path:polygon(0 0,100% 0,0 100%)}.tab.b{right:10px;top:10px;clip-path:polygon(0 0,100% 0,100% 100%)}
 .tab.c{left:10px;bottom:10px;clip-path:polygon(0 0,0 100%,100% 100%)}.tab.d{right:10px;bottom:10px;clip-path:polygon(100% 0,0 100%,100% 100%)}
 figcaption{font-size:14px;color:var(--mute);margin-top:8px}
@@ -61,7 +63,7 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px}
 .choice{display:flex;gap:10px;align-items:baseline}
 .choice small{margin-left:auto;color:var(--mute);font-size:13px;white-space:nowrap}
 .src{font-size:13px;color:var(--mute);margin-top:14px;border-top:1px dashed var(--line);padding-top:8px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#16181d;color:#f1f0ec;padding:10px 16px;border-radius:8px;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:calc(100% - 32px);z-index:9}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#2b1d15;color:#f1f0ec;padding:10px 16px;border-radius:8px;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:calc(100% - 32px);z-index:9}
 .toast.on{opacity:1}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .house{aspect-ratio:1.2;border:1.5px solid var(--line);border-radius:8px;background:var(--panel);font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px}
@@ -69,11 +71,11 @@ figcaption{font-size:14px;color:var(--mute);margin-top:8px}
 .house.lit{background:color-mix(in srgb,#ffc94a 40%,var(--panel));border-color:#d99a00}
 .house.done{border-color:var(--blue);color:var(--blue)}
 .note{font-size:15px;color:var(--mute);margin:0}
-.ok{color:var(--blue)}.bad{color:var(--red)}
+.ok{color:var(--blue)}.bad{color:var(--brown)}
 .clause{background:var(--panel);border-radius:8px;padding:10px 12px;font:16px/1.7 "Nanum Myeongjo",serif}
 .opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .opt{min-height:40px;border:1.5px solid var(--line);background:var(--bg);border-radius:20px;padding:6px 12px;font-size:15px}
-.opt.sel{border-color:var(--blue);color:var(--blue)}.opt.wrong{border-color:var(--red);color:var(--red)}
+.opt.sel{border-color:var(--blue);color:var(--blue)}.opt.wrong{border-color:var(--brown);color:var(--brown);background:color-mix(in srgb,var(--brown) 10%,transparent)}
 .chk{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px}
 .chk input{width:20px;height:20px}
 .title{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center}
@@ -97,7 +99,7 @@ input[type=text]{font:16px "Gowun Dodum",sans-serif;padding:10px 12px;border:1.5
 .card .lock{color:#7a7d86;font-size:14px}
 .card p{margin:8px 0 0;font-size:14px}
 .card select{width:100%;margin-top:8px;font:15px "Gowun Dodum",sans-serif;padding:8px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
-.card.right{outline:2px solid var(--blue)}.card.miss{outline:2px solid var(--red)}
+.card.right{outline:2px solid var(--blue)}.card.miss{outline:2px solid var(--brown)}
 .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin:14px 0}
 .res div{background:var(--panel);border-radius:8px;padding:10px 12px}
 .res b{display:block;font:800 30px/1.1 "Nanum Myeongjo",serif}
@@ -111,10 +113,10 @@ input[type=text]{font:16px "Gowun Dodum",sans-serif;padding:10px 12px;border:1.5
 .risk{display:flex;flex-wrap:wrap;gap:6px}
 .risk span{font-size:13px;border:1px solid var(--brown);color:var(--brown);border-radius:12px;padding:2px 10px}
 .lv{letter-spacing:2px;color:var(--brown);font-size:13px;white-space:nowrap}
-.yu{background:color-mix(in srgb,var(--brown) 8%,var(--bg));border-left:4px solid var(--brown);border-radius:6px;padding:12px 14px;font:16px/1.75 "Nanum Myeongjo",serif}
+.yu{background:color-mix(in srgb,var(--brown) 9%,var(--bg));border-left:4px solid var(--brown);border-radius:6px;padding:12px 14px;font:16px/1.75 "Nanum Myeongjo",serif}
 .yu b{display:block;font:800 17px/1.3 "Nanum Myeongjo",serif;color:var(--brown);margin-bottom:4px}
 .yu small{display:block;font:13px/1.5 "Gowun Dodum",sans-serif;color:var(--mute);margin-top:6px}
-.sq{display:flex;gap:3px;align-items:center}.sq i{width:12px;height:12px;border:1px solid #5a5e68;border-radius:2px}.sq i.l0{background:#5a5e68}.sq i.l1{background:#8f5a4e}.sq i.l2{background:#d4a593;border-color:#d4a593}
+.sq{display:flex;gap:3px;align-items:center}.sq i{width:12px;height:12px;border:1px solid #7a6250;border-radius:2px}.sq i.l0{background:#6f5d4b}.sq i.l1{background:#8f5a4e}.sq i.l2{background:#d4a593;border-color:#d4a593}
 .cmpw{overflow-x:auto}
 table.cmp{border-collapse:collapse;width:100%;font-size:15px}
 .cmp th,.cmp td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
@@ -123,7 +125,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:15px}
 @media(max-width:600px){.cmp thead{display:none}.cmp tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.cmp td{border:0;padding:2px 0}.cmp td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute)}}
 .award{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(16px,3vw,40px);align-items:start}
 @media(max-width:860px){.award{grid-template-columns:minmax(0,1fr)}}
-.stagebox{background:#16181d;border-radius:6px;padding:24px 16px 18px;text-align:center;color:#f1f0ec}
+.stagebox{background:#2b1d15;border-radius:6px;padding:24px 16px 18px;text-align:center;color:#f1f0ec}
 .stagebox svg{width:min(100%,300px);height:auto;display:block;margin:0 auto}
 .stagebox .gname{font:800 clamp(26px,3.6vw,38px)/1.1 "Nanum Myeongjo",serif;margin:12px 0 2px}
 .stagebox .glv{font-size:14px;color:#c9c7c0;margin:0}
@@ -178,7 +180,7 @@ input[type=range]{accent-color:#c8102e}
 .pc .gb{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .pc .gb button{min-height:42px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);font-size:15px}
 .pc .gb button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-.pc.hit{border-color:var(--blue);border-width:2px}.pc.miss{border-color:var(--red);border-width:2px}
+.pc.hit{border-color:var(--blue);border-width:2px}.pc.miss{border-color:var(--brown);border-width:2px}
 .pc .res2{font-size:14px;display:grid;gap:2px}
 .panel{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--panel)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
@@ -187,10 +189,10 @@ input[type=range]{accent-color:#c8102e}
 .tree ul{list-style:none;margin:4px 0 4px 10px;padding-left:14px;border-left:2px solid var(--line)}
 .tree .q{font-weight:700}
 .tree .lf{display:inline-block;border-radius:6px;padding:1px 8px;font-size:14px}
-.tree .lf.f{background:color-mix(in srgb,var(--red) 18%,transparent);color:var(--red)}
+.tree .lf.f{background:color-mix(in srgb,var(--brown) 16%,transparent);color:var(--brown)}
 .tree .lf.n{background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue)}
 .bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px;margin:3px 0}
-.bar i{display:block;height:12px;border-radius:3px;background:var(--red)}
+.bar i{display:block;height:12px;border-radius:3px;background:var(--brown)}
 .big{font:800 34px/1.1 "Nanum Myeongjo",serif}
 textarea{width:100%;min-height:84px;font:16px/1.5 "Gowun Dodum",sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
 .chips label{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:20px;padding:6px 12px;min-height:40px;font-size:15px;cursor:pointer}
@@ -800,7 +802,7 @@ function aiScreen(){
     const wrong=D.card.map((r,k)=>k).filter(k=>aiP[k]!==truth[k]);
     $("app").innerHTML=head+`<div class="res" style="max-width:640px"><div>나의 정답<b>${meOK}/10</b></div><div>AI의 정답<b>${aiOK}/10</b></div><div>AI 교차검증<b>${Math.round(acc*100)}%</b></div></div>
      <div class="pcards">${CARDS.map((c,k)=>{const r=D.card[k],e=ev[r.i];return `<div class="pc ${A.guess[k]===truth[k]?"hit":"miss"}"><h4>${k+1}. ${c[0]}</h4><span class="small">${esc(e[10])}</span>${cardInfo(k)}
-      <div class="res2"><span>실제 기록: <b style="color:${truth[k]?"var(--red)":"var(--blue)"}">${truth[k]?"발포":"발포 없음"}</b>${e[5]?` · 사망 ${e[6]===e[5]?e[5]:e[6]+"~"+e[5]}명`:""}</span><span>나: ${A.guess[k]?"발포":"발포 없음"} ${A.guess[k]===truth[k]?"○":"×"}</span><span>AI: ${aiP[k]?"발포":"발포 없음"} ${aiP[k]===truth[k]?"○":"×"}</span></div></div>`}).join("")}</div>
+      <div class="res2"><span>실제 기록: <b style="color:${truth[k]?"var(--brown)":"var(--blue)"}">${truth[k]?"발포":"발포 없음"}</b>${e[5]?` · 사망 ${e[6]===e[5]?e[5]:e[6]+"~"+e[5]}명`:""}</span><span>나: ${A.guess[k]?"발포":"발포 없음"} ${A.guess[k]===truth[k]?"○":"×"}</span><span>AI: ${aiP[k]?"발포":"발포 없음"} ${aiP[k]===truth[k]?"○":"×"}</span></div></div>`}).join("")}</div>
      <div class="two" style="margin-top:16px"><div class="panel"><b>나의 기준</b><p style="margin:6px 0">${A.crit.length?esc(A.crit.join(", ")):"(고르지 않음)"}</p><p style="margin:0">${A.txt?esc(A.txt):"(적지 않음)"}</p></div>
       <div class="panel"><b>AI의 기준</b><p style="margin:6px 0">${feats.map(f=>`${FN[f]} ${Math.round(im[f]/isum*100)}%`).join(" · ")}</p><p style="margin:0" class="small">AI가 틀린 카드: ${wrong.length?wrong.map(k=>CARDS[k][0]).join(", "):"없음"}</p></div></div>
      <div class="yu" style="margin-top:14px"><b>같은 천안, 같은 3,000명</b>아우내 장터(4월 1일)와 천안 읍내 장터(3월 29일)는 둘 다 약 3,000명이 모였고, 둘 다 헌병 기관이 1km도 안 되는 곳에 있었습니다. 그런데 아우내에서는 총성이 울려 18명(다른 기록 19명)이 숨졌고, 천안 읍내에서는 발포 기록이 없습니다. 숫자만 보는 AI는 이 차이를 설명하지 못합니다.<small>데이터베이스의 아우내 기록 설명에 따르면, 당시 군경 보고에는 참가자 600명으로 적힌 문서도 많고, 사망자도 문서에 따라 13·14·18명으로 다릅니다.</small></div>
