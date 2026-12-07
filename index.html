@@ -13,7 +13,7 @@
    COLOUR white paper / ink black; taegukgi red and blue as the only accents; night = ink ground
    TYPE   Nanum Myeongjo (old print) + Gowun Dodum
    LAYOUT timeline strip on top; stage = picture | diary; phone: title, picture, diary, choices */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#17171a,#ecebe7);--mute:light-dark(#5d5d63,#a4a4aa);--line:light-dark(#d9d9dc,#33353a);--panel:light-dark(#f3f3f4,#1b1c20);--red:light-dark(#c8102e,#ff5a6e);--blue:light-dark(#1f4fa8,#7da2ff);--mount:light-dark(#22242a,#08090b)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#17171a,#ecebe7);--mute:light-dark(#5d5d63,#a4a4aa);--line:light-dark(#d9d9dc,#33353a);--panel:light-dark(#f3f3f4,#1b1c20);--red:light-dark(#c8102e,#ff5a6e);--brown:light-dark(#5E2A24,#d4a593);--blue:light-dark(#1f4fa8,#7da2ff);--mount:light-dark(#22242a,#08090b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -23,7 +23,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .top{background:#16181d;color:#f1f0ec;padding:12px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
 .top h1{font:800 22px/1.1 "Nanum Myeongjo",serif;margin:0;letter-spacing:-.02em}
-.top h1 span{color:#ff8a98}
+.top h1 span{color:#d4a593}
 .meters{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .m{display:flex;align-items:center;gap:6px;font-size:14px}
 .pips{display:flex;gap:2px}.pips i{width:9px;height:9px;border-radius:50%;background:#3a3d45}.pips i.on{background:#f1f0ec}
@@ -33,7 +33,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .tl div{flex:none;padding:10px 12px 8px;font-size:13px;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap}
 .tl div b{display:block;font:800 15px/1.2 "Nanum Myeongjo",serif;color:var(--mute)}
 .tl div.past b{color:var(--ink)}
-.tl div.now{border-color:var(--red);color:var(--ink)}.tl div.now b{color:var(--red)}
+.tl div.now{border-color:var(--brown);color:var(--ink)}.tl div.now b{color:var(--brown)}
 main{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,16px) 40px}
 .stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
 @media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
@@ -45,13 +45,13 @@ main{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,16px) 4
 .tab.c{left:10px;bottom:10px;clip-path:polygon(0 0,0 100%,100% 100%)}.tab.d{right:10px;bottom:10px;clip-path:polygon(100% 0,0 100%,100% 100%)}
 figcaption{font-size:14px;color:var(--mute);margin-top:8px}
 .place{font:800 clamp(26px,3.4vw,40px)/1.08 "Nanum Myeongjo",serif;letter-spacing:-.02em;margin:0 0 4px;text-wrap:balance}
-.when{color:var(--red);font-size:15px;margin:0 0 14px}
+.when{color:var(--brown);font-size:15px;margin:0 0 14px}
 .diary{border-top:2px solid var(--ink);padding-top:14px}
 .log{max-height:min(46vh,440px);overflow-y:auto;padding-right:4px}
 .ln{margin:0 0 12px;font:17px/1.75 "Nanum Myeongjo",serif}
 .ln.old{color:var(--mute)}
 .ln .who{display:inline-block;font:15px/1.4 "Gowun Dodum",sans-serif;background:var(--panel);border-radius:6px;padding:1px 8px;margin-right:6px}
-.ln .who.k{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}
+.ln .who.k{background:color-mix(in srgb,var(--brown) 16%,transparent);color:var(--brown)}
 .ln .who.me{background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue)}
 .ctl{margin-top:14px;display:grid;gap:10px}
 .btn{min-height:46px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:8px;padding:10px 16px;text-align:left;font-size:16px}
@@ -101,25 +101,25 @@ input[type=text]{font:16px "Gowun Dodum",sans-serif;padding:10px 12px;border:1.5
 .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin:14px 0}
 .res div{background:var(--panel);border-radius:8px;padding:10px 12px}
 .res b{display:block;font:800 30px/1.1 "Nanum Myeongjo",serif}
-.letter{border-left:3px solid var(--red);padding:4px 0 4px 14px;font:17px/1.8 "Nanum Myeongjo",serif;margin:12px 0}
+.letter{border-left:3px solid var(--brown);padding:4px 0 4px 14px;font:17px/1.8 "Nanum Myeongjo",serif;margin:12px 0}
 @keyframes fl{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.18)}}
 .flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl .7s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.flame{animation:none}.toast{transition:none}}
 .mo{border:2px solid var(--ink);border-radius:10px;padding:14px 16px;display:grid;gap:10px}
 .mo h3{font:800 20px/1.3 "Nanum Myeongjo",serif;margin:0}
-.mo .tag{font-size:13px;color:var(--red);margin:0}
+.mo .tag{font-size:13px;color:var(--brown);margin:0}
 .risk{display:flex;flex-wrap:wrap;gap:6px}
-.risk span{font-size:13px;border:1px solid var(--red);color:var(--red);border-radius:12px;padding:2px 10px}
-.lv{letter-spacing:2px;color:var(--red);font-size:13px;white-space:nowrap}
-.yu{background:color-mix(in srgb,var(--red) 8%,var(--bg));border-left:4px solid var(--red);border-radius:6px;padding:12px 14px;font:16px/1.75 "Nanum Myeongjo",serif}
-.yu b{display:block;font:800 17px/1.3 "Nanum Myeongjo",serif;color:var(--red);margin-bottom:4px}
+.risk span{font-size:13px;border:1px solid var(--brown);color:var(--brown);border-radius:12px;padding:2px 10px}
+.lv{letter-spacing:2px;color:var(--brown);font-size:13px;white-space:nowrap}
+.yu{background:color-mix(in srgb,var(--brown) 8%,var(--bg));border-left:4px solid var(--brown);border-radius:6px;padding:12px 14px;font:16px/1.75 "Nanum Myeongjo",serif}
+.yu b{display:block;font:800 17px/1.3 "Nanum Myeongjo",serif;color:var(--brown);margin-bottom:4px}
 .yu small{display:block;font:13px/1.5 "Gowun Dodum",sans-serif;color:var(--mute);margin-top:6px}
-.sq{display:flex;gap:3px;align-items:center}.sq i{width:12px;height:12px;border:1px solid #5a5e68;border-radius:2px}.sq i.l0{background:#5a5e68}.sq i.l1{background:#c98a94}.sq i.l2{background:#ff8a98;border-color:#ff8a98}
+.sq{display:flex;gap:3px;align-items:center}.sq i{width:12px;height:12px;border:1px solid #5a5e68;border-radius:2px}.sq i.l0{background:#5a5e68}.sq i.l1{background:#8f5a4e}.sq i.l2{background:#d4a593;border-color:#d4a593}
 .cmpw{overflow-x:auto}
 table.cmp{border-collapse:collapse;width:100%;font-size:15px}
 .cmp th,.cmp td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
 .cmp th{font-weight:400;color:var(--mute);font-size:13px}
-.cmp td.n{white-space:nowrap;color:var(--red)}
+.cmp td.n{white-space:nowrap;color:var(--brown)}
 @media(max-width:600px){.cmp thead{display:none}.cmp tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.cmp td{border:0;padding:2px 0}.cmp td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute)}}
 .award{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(16px,3vw,40px);align-items:start}
 @media(max-width:860px){.award{grid-template-columns:minmax(0,1fr)}}
@@ -143,7 +143,7 @@ table.cmp{border-collapse:collapse;width:100%;font-size:15px}
 .rung .lv2{font-size:13px;color:var(--mute)}
 .rung .cnt{font-size:14px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .rung.me{border:2px solid var(--blue);background:color-mix(in srgb,var(--blue) 7%,var(--bg))}
-.rung.yu{border:2px solid var(--red)}
+.rung.yu{border:2px solid var(--brown)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
 .chip{min-height:40px;border:1.5px solid var(--line);background:var(--bg);border-radius:20px;padding:6px 14px;font-size:15px}
 .chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
@@ -152,10 +152,10 @@ table.cmp{border-collapse:collapse;width:100%;font-size:15px}
 .person svg{width:52px;height:52px;grid-row:span 2}
 .person h4{font:800 19px/1.25 "Nanum Myeongjo",serif;margin:0}
 .person .yr{font-size:13px;color:var(--mute)}
-.person .hist{grid-column:1/-1;font-size:14px;color:var(--red);margin:6px 0 0}
+.person .hist{grid-column:1/-1;font-size:14px;color:var(--brown);margin:6px 0 0}
 .person p{grid-column:1/-1;margin:4px 0 0;font-size:15px}
 .person .ps{grid-column:1/-1;font-size:12.5px;color:var(--mute);margin-top:6px}
-.person.hl{border:2px solid var(--red)}
+.person.hl{border:2px solid var(--brown)}
 h3.sec{font:800 24px/1.25 "Nanum Myeongjo",serif;margin:26px 0 6px}
 @media(prefers-reduced-motion:reduce){.reveal{animation:none}}
 .pic.map{background:#d6e2e8}
@@ -168,7 +168,7 @@ input[type=range]{accent-color:#c8102e}
 .ai{max-width:1100px}
 .steps{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 18px}
 .steps span{font-size:14px;border:1.5px solid var(--line);border-radius:20px;padding:4px 12px;color:var(--mute)}
-.steps span.on{border-color:var(--red);color:var(--red);font-weight:700}
+.steps span.on{border-color:var(--brown);color:var(--brown);font-weight:700}
 .steps span.done{border-color:var(--ink);color:var(--ink)}
 .pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 .pc{border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:6px;background:var(--bg)}
@@ -532,7 +532,7 @@ const GAMES={
    const st=k>=0?steps[k]:null,dt=st?EV[st[0]][4]:"3.1";
    const firsts=st?st.filter(i=>!EV.some((e,j)=>j<i&&e[5]===EV[i][5]&&e[3]<=2)).map(i=>EV[i][5]):[];
    ctl.innerHTML=`<p class="note">날짜를 넘기며 만세가 번져 간 길을 따라가 보세요.</p>
-    <p class="ln" style="margin:0"><b style="color:var(--red);font-size:20px">3월 ${dt.split(".")[1]}일</b> ${st?st.map(i=>esc(EV[i][5]+" "+EV[i][0])).join(", "):"경성과 서북 지방 여덟 곳"}${firsts.length?` <span class="small">(${firsts.join("·")}의 첫 만세)</span>`:""}</p>
+    <p class="ln" style="margin:0"><b style="color:var(--brown);font-size:20px">3월 ${dt.split(".")[1]}일</b> ${st?st.map(i=>esc(EV[i][5]+" "+EV[i][0])).join(", "):"경성과 서북 지방 여덟 곳"}${firsts.length?` <span class="small">(${firsts.join("·")}의 첫 만세)</span>`:""}</p>
     ${st&&NOTE[dt]?`<p class="ln" style="margin:0">${NOTE[dt]}</p>`:""}
     <div class="chips" aria-label="만세가 울린 도">${PR.map(p=>`<span class="chip" style="${lit.has(p)?"background:var(--red);border-color:var(--red);color:#fff":""}">${p}</span>`).join("")}</div>
     <p class="note">만세가 울린 도 <b>${lit.size}/13</b> · 지금까지 기록된 시위 <b>${ms.n.toLocaleString()}건</b></p>
@@ -550,7 +550,7 @@ const GAMES={
   const hist=()=>`<svg viewBox="0 0 ${N*6} 90" style="width:100%;height:90px;display:block" role="img" aria-label="날짜별 시위 건수">${daily.map((v,i)=>`<rect x="${i*6}" y="${(80-v/mx*76).toFixed(1)}" width="5" height="${(v/mx*76).toFixed(1)}" fill="${i<=cut?"#c8102e":"#c9c9cc"}"/>`).join("")}<line x1="${cut*6+2.5}" y1="0" x2="${cut*6+2.5}" y2="84" stroke="#1d1d20" stroke-width="2"/><text x="0" y="90" font-size="9" fill="#666">3.1</text><text x="${31*6}" y="90" font-size="9" fill="#666">4.1</text><text x="${61*6}" y="90" font-size="9" fill="#666">5.1</text></svg>`;
   const upd=()=>{showMap(5,cut,cut-1);const t=mapStats(cut);$("tlD").textContent=dayLabel(cut);$("tlH").innerHTML=hist();$("tlS").innerHTML=`시위 <b>${t.n.toLocaleString()}건</b> · 이날 ${daily[cut]}건 · 사망 ${t.dmn}~${t.dmx}명 · 발포 ${t.f}건`;$("tlR").value=cut};
   ctl.innerHTML=`<p class="note">재생을 누르거나 막대를 움직여 석 달 동안 만세가 번져 간 모습을 보세요. 진한 테두리는 일제가 발포한 시위입니다.</p>
-   <p class="ln" style="margin:0"><b id="tlD" style="color:var(--red);font-size:22px"></b> <span id="tlS"></span></p>
+   <p class="ln" style="margin:0"><b id="tlD" style="color:var(--brown);font-size:22px"></b> <span id="tlS"></span></p>
    <div id="tlH"></div>
    <label class="chk"><input type="checkbox" id="tlO"> 일제의 헌병(▲)·경찰(■)·군대(◆) 위치 함께 보기</label>
    <p class="small" id="tlOn" style="display:none;margin:0">헌병 기관 1,074곳, 경찰 기관 756곳(4월 1일 신설 8곳 포함), 위치가 확인된 군부대 133곳. 주황 ◆는 4월에 일본에서 증파된 임시파견대입니다. 군부대는 군·면 중심에 대략 표시했습니다.</p>
@@ -585,7 +585,7 @@ const GAMES={
   const list=()=>{
    const all=seen.size===R.length,tot=R.reduce((a,r)=>a+r[1],0),tm=R.reduce((a,r)=>a+mins(r[1]),0);
    ctl.innerHTML=`<p class="note">유관순이 연락을 위해 오간 고을입니다. 고을을 눌러 아우내에서부터 걸어가 보세요. 시간은 직선거리를 시속 4km로 쉬지 않고 걸었을 때의 최소 시간입니다. 길 위의 ▲는 곧은 길에서 2.5km 안에 있던 헌병(검정)·경찰(파랑) 기관입니다. <b>${seen.size}/5</b></p>`+
-    R.map(([n,km,d])=>`<button class="btn ghost choice" data-w="${n}" style="${seen.has(n)?"border-color:var(--red)":""}"><span><b>${n}</b> ${d} · 걸어서 약 ${hm(mins(km))} · 운동장 ${Math.round(km*1000/400)}바퀴</span><small>${km}km · ▲ ${NR[n].length}곳</small></button>`).join("")+
+    R.map(([n,km,d])=>`<button class="btn ghost choice" data-w="${n}" style="${seen.has(n)?"border-color:var(--brown)":""}"><span><b>${n}</b> ${d} · 걸어서 약 ${hm(mins(km))} · 운동장 ${Math.round(km*1000/400)}바퀴</span><small>${km}km · ▲ ${NR[n].length}곳</small></button>`).join("")+
     (all?`<p class="ln">다섯 고을을 한 번씩 다녀오기만 해도 직선거리로 약 ${Math.round(tot*2)}km, 쉬지 않고 걸어도 ${Math.floor(tm*2/60)}시간이 넘는다. 실제 길은 고개와 굽이가 많아 이보다 훨씬 멀었다. 그 길 곁에는 헌병과 경찰 기관이 ${new Set(R.flatMap(r=>NR[r[0]].map(o=>o.it[2]))).size}곳이나 있었고, 출발점인 아우내 장터 바로 곁에도 병천 헌병주재소가 있었다. 열일곱 살 학생이 3월 16일부터 거사 전날까지 보름 남짓, 수건으로 얼굴을 가리고 이 길을 오갔다.</p><button class="btn" id="nx">계속 ▸</button>`:"");
    ctl.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>walk(b.dataset.w));
    if(all)$("nx").onclick=done;
